@@ -1,176 +1,558 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>게임 허브</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<meta name="description" content="짭새의 모험, 돼지 강화하기, FLICK. 한 계정으로 기록을 모으는 작은 오락실.">
+<meta name="theme-color" content="#efebe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="게임 허브"><meta property="og:image" content="/assets/flick.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* 레이아웃: 위에 두 게임 간판(각 게임의 색), 아래 오락실 기록판. 한 열, 최대 600px */
+/* 게임 허브
+   첫 화면은 입장(로그인·가입·비회원). 이미 로그인했거나 이번 방문에 비회원을 골랐으면 건너뛴다.
+   폰: 위 바 + 아래 탭 / 패드: 위 바 안에 탭, 카드 2열 / 컴퓨터: 왼쪽 사이드바, 카드 3열 + 순위 요약 */
 :root{
-  --ground:#e9ecf1; --paper:#f7f8fa; --ink:#191c24; --dim:#5d6473; --rule:#cfd4dd; --gold:#b98a10; --mine:#fbefc8;
-  --jj-a:#2f5d9e; --jj-b:#0f2a52; --jj-siren:#d0201c; --pig-a:#6a3a1c; --pig-b:#1d120b; --ember:#ff8a3d;
-  --display:"Black Han Sans","Apple SD Gothic Neo",system-ui,sans-serif;
-  --body:"Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+  --bg:#efebe3; --surface:#f9f7f2; --sunk:#e6e1d6; --ink:#16140f; --ink-2:#4a463e; --dim:#7a7468; --rule:#d8d1c3; --rule-2:#c9c1b1;
+  --accent:#ff5b1f; --gold:#c8961a; --silver:#8d939c; --bronze:#b06a3b; --mine:#fff1d6;
+  --jj:#2f5d9e; --pig:#b4521f; --flick:#e7a72c;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mark:"Black Han Sans","Pretendard Variable",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --side:248px;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#10131a;--paper:#181c25;--ink:#e8eaef;--dim:#9aa1b0;--rule:#2b313e;--gold:#f4c542;--mine:#3a3217;color-scheme:dark}}
-:root[data-theme="dark"]{--ground:#10131a;--paper:#181c25;--ink:#e8eaef;--dim:#9aa1b0;--rule:#2b313e;--gold:#f4c542;--mine:#3a3217;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0c0b; --surface:#161513; --sunk:#1f1d1a; --ink:#efe9df; --ink-2:#c4bdb1; --dim:#8b8478; --rule:#2a2723; --rule-2:#3a3631;
+  --mine:#33261a; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0c0b;--surface:#161513;--sunk:#1f1d1a;--ink:#efe9df;--ink-2:#c4bdb1;--dim:#8b8478;--rule:#2a2723;--rule-2:#3a3631;--mine:#33261a;color-scheme:dark}
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--body);-webkit-text-size-adjust:100%}
-main{max-width:600px;margin:0 auto;padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1{font:400 28px/1 var(--display);margin:0;letter-spacing:.01em}
-#me{font-size:14px;color:var(--dim)} #me b{color:var(--ink)}
-.link{font:inherit;font-size:14px;background:none;border:0;padding:4px 0;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* 워드마크: 세 게임의 색 막대 + 이름 */
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 21px/1 var(--mark);letter-spacing:0;white-space:nowrap}
+.mark i{display:grid;grid-template-columns:repeat(3,5px);gap:2px;height:18px;align-items:end}
+.mark i b{display:block;border-radius:1px}
+.mark i b:nth-child(1){height:100%;background:var(--jj)}
+.mark i b:nth-child(2){height:70%;background:var(--pig)}
+.mark i b:nth-child(3){height:45%;background:var(--flick)}
 
-/* 게임 간판 */
-.games{display:grid;gap:12px}
-.game{position:relative;display:grid;gap:10px;padding:20px 20px 18px;border-radius:6px;color:#fff;text-decoration:none;overflow:hidden;transition:transform .15s}
-.game:hover{transform:translateY(-2px)}
-.game:active{transform:none}
-.game h2{font:400 34px/1.05 var(--display);margin:0}
-.game p{margin:0;font-size:14px;line-height:1.5;max-width:30em;opacity:.85;word-break:keep-all}
-.game .go{position:absolute;right:18px;top:20px;font:600 13px var(--mono);opacity:.75}
-.jj{background:linear-gradient(170deg,var(--jj-a),var(--jj-b))}
-.jj::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(90deg,var(--jj-siren) 0 24px,#2b6fe0 24px 48px)}
-.alt-ruler{display:flex;font:500 11px/1.3 var(--mono);margin-top:4px;border-top:1px solid #ffffff40}
-.alt-ruler span{flex:var(--w);padding-top:6px;border-left:1px solid #ffffff40;padding-left:6px;min-width:0}
-.alt-ruler span:first-child{border-left:0;padding-left:0}
-.alt-ruler i{display:block;font-style:normal;font-family:var(--body);font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pig{background:radial-gradient(120% 140% at 100% 100%,#a8441a 0,var(--pig-a) 35%,var(--pig-b) 80%)}
-/* FLICK: 방 책상의 노을에서 우주까지, 한 장으로 이어지는 코스 */
-.flick{background:linear-gradient(100deg,#c66a2c 0,#7a3f4a 38%,#2a2550 70%,#120f26 100%)}
-.flick::after{content:"";position:absolute;right:0;top:0;bottom:0;width:45%;background:radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 80% 20%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 40% 85%,#fff 50%,transparent 51%);opacity:.8;pointer-events:none}
-.flick .kicker{font:600 12px var(--mono);color:#ffd24a;letter-spacing:.06em;opacity:1}
-.pig .kicker{font:600 12px var(--mono);color:var(--ember);letter-spacing:.06em;opacity:1}
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:650;font-size:15px;text-decoration:none;transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--accent))}
+.btn.line{border-color:var(--rule-2);background:transparent}
+.btn.line:hover{border-color:var(--ink)}
+.btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:8px}
+.btn[disabled]{opacity:.55;pointer-events:none}
 
-/* 오른쪽 위 계정 */
-.acct{margin-left:auto;font-size:14px}
-.acct #out{display:flex;gap:6px}
-button.sm{font-size:14px;padding:6px 12px}
-/* 로그인 팝업 */
-#auth{width:min(360px,calc(100vw - 32px));padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
-#auth::backdrop{background:#000a}
-#auth form{display:grid;gap:12px;padding:22px 20px 18px;position:relative}
-#auth h3{margin:0;font:400 24px var(--display)}
-#auth .hint{margin:0;font-size:13px;color:var(--dim)}
-#auth label{display:grid;gap:4px;font-size:13px;color:var(--dim)}
-#auth .x{position:absolute;top:6px;right:8px;width:40px;height:40px;font-size:24px;background:none;border:0;color:var(--dim);cursor:pointer}
-#auth .switch{margin:0;font-size:14px;color:var(--dim);text-align:center}
-input{font:16px var(--body);padding:9px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--ground);color:var(--ink);width:100%}
-#pin{font-family:var(--mono);letter-spacing:.3em}
-button.solid{font:600 15px var(--body);padding:10px 16px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
-button.ghost{font:600 15px var(--body);padding:9px 14px;border-radius:4px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
-#msg{margin:0;font-size:13px;color:var(--jj-siren);min-height:1.2em}
+/* ---------- 입장 ---------- */
+.gate{position:fixed;inset:0;z-index:50;display:grid;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.gate.leaving{animation:out .32s ease forwards}
+@keyframes out{to{opacity:0;transform:scale(.985)}}
+.reel{position:relative;display:flex;gap:2px;background:#000;overflow:hidden;min-height:0}
+.reel figure{position:relative;flex:1 1 0;margin:0;overflow:hidden;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 22s ease-in-out infinite alternate}
+.reel figure:nth-child(3) img{animation-delay:-7s}
+.reel figure:nth-child(4) img{animation-delay:-14s;image-rendering:pixelated}
+@keyframes drift{from{transform:scale(1.04) translateX(-1.5%)}to{transform:scale(1.12) translateX(1.5%)}}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(transparent,#000c);color:#fff}
+.reel figcaption b{display:block;font:400 clamp(20px,2.4vw,30px)/1.05 var(--mark);letter-spacing:0}
+.reel figcaption span{font-size:12px;opacity:.75}
+.ticker{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;gap:28px;padding:calc(10px + var(--safe-t)) 18px 18px;color:#fff;font-size:12px;background:linear-gradient(#000b,transparent);white-space:nowrap;overflow:hidden;pointer-events:none}
+.ticker em{font-style:normal;color:var(--flick);font-weight:700;margin-right:6px}
+.entry{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:28px max(22px,var(--safe-r)) calc(28px + var(--safe-b)) max(22px,var(--safe-l));width:100%;max-width:460px;margin:0 auto}
+.entry h1{font:800 30px/1.2 var(--sans);letter-spacing:-.035em;margin:18px 0 8px}
+.entry .lead{margin:0;color:var(--ink-2);font-size:15px;word-break:keep-all}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--sunk);border-radius:11px}
+.seg button{height:38px;border:0;border-radius:8px;background:none;color:var(--dim);font-weight:650}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 var(--rule-2)}
+form.auth{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field span{font-size:13px;font-weight:600;color:var(--ink-2)}
+.field input{height:50px;padding:0 14px;border-radius:10px;border:1px solid var(--rule-2);background:var(--surface);font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.field input:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field input.pin{font-family:var(--mono);font-size:20px;letter-spacing:.55em;padding-left:18px}
+.err{margin:0;min-height:20px;font-size:13px;font-weight:600;color:#d2380f}
+.or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--rule)}
+.guest{display:grid;gap:8px}
+.guest p{margin:0;font-size:12.5px;color:var(--dim);text-align:center;word-break:keep-all}
+
+/* ---------- 앱 골격 ---------- */
+.app{min-height:100dvh}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:calc(58px + var(--safe-t));padding:var(--safe-t) max(18px,var(--safe-r)) 0 max(18px,var(--safe-l));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.top .tabs{display:none}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;text-decoration:none}
+.ava{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;flex:none}
+.ava.guest{background:var(--sunk);color:var(--dim)}
+.side{display:none}
+main{padding:20px max(18px,var(--safe-r)) calc(96px + var(--safe-b)) max(18px,var(--safe-l));max-width:1180px;margin:0 auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);padding:6px max(8px,var(--safe-r)) calc(6px + var(--safe-b)) max(8px,var(--safe-l));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--rule)}
+.tabbar a{display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600;color:var(--dim);text-decoration:none}
+.tabbar a[aria-current="page"]{color:var(--ink)}
+.tabbar svg,.side nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.view{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+
+/* 인사 줄 */
+.hello{margin:4px 0 18px}
+.hello h2{font:800 24px/1.2 var(--sans);letter-spacing:-.035em;margin:0;word-break:keep-all}
+.hello p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 18px;border:1px dashed var(--rule-2);border-radius:var(--r);font-size:13.5px;color:var(--ink-2);word-break:keep-all}
+
+/* 게임 카드 */
+.grid{display:grid;gap:14px}
+.card{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--rule);text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--rule-2);transform:translateY(-2px)}
+.card figure{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#000}
+.card figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover figure img{transform:scale(1.035)}
+.card figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--key)}
+.pix{image-rendering:pixelated}
+.badge{position:absolute;left:12px;top:12px;padding:4px 9px;border-radius:6px;background:#000c;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:0}
+.card .body{display:grid;gap:6px;padding:14px 16px 16px;align-content:start}
+.genre{font:600 11.5px var(--mono);letter-spacing:.04em;color:var(--key)}
+.card h3{margin:0;font:800 21px/1.2 var(--sans);letter-spacing:-.035em}
+.card p{margin:0;font-size:13.5px;color:var(--ink-2);word-break:keep-all}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:10px 0 0;background:var(--rule);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.stats div{background:var(--surface);padding:8px 10px;min-width:0}
+.stats dt{font-size:11px;color:var(--dim)}
+.stats dd{margin:2px 0 0;font:600 14px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats dd small{font:500 11.5px var(--sans);color:var(--dim);margin-left:4px}
+.play{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:#fff;color:#111;font-size:13px;font-weight:700;box-shadow:0 2px 10px #0004;opacity:0;transform:translateY(-4px);transition:.2s}
+.card:hover .play,.card:focus-visible .play{opacity:1;transform:none}
+@media (hover:none){.play{opacity:1;transform:none}}
+
+/* 홈 아래 순위 요약(컴퓨터) */
+.digest,.digest-h{display:none}
+.section-h{align-items:baseline;justify-content:space-between;margin:34px 0 12px}
+.section-h h3{margin:0;font:800 18px var(--sans);letter-spacing:-.03em}
+.section-h a{font-size:13px;color:var(--dim)}
 
 /* 기록판 */
-.board h3{font:400 22px var(--display);margin:0 0 10px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;font:14px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--dim);cursor:pointer}
-.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tabs .sep{flex:none;width:1px;background:var(--rule);margin:4px 2px}
-.unit{font-size:12px;color:var(--dim);margin:8px 0 0}
-table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
-td{padding:9px 4px;border-bottom:1px solid var(--rule)}
-td.n{width:2.6em;font:600 14px var(--mono);color:var(--dim)}
-td.s{text-align:right;font:600 15px var(--mono)}
-tr.top td.n{color:var(--gold)}
-tr.top td.who{font-weight:700}
-tr.mine td{background:var(--mine)}
-td.empty{color:var(--dim);text-align:left;padding:20px 4px}
-@media (prefers-reduced-motion:reduce){.game{transition:none}}
-</style></head><body><main>
+.picker{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px}
+.picker::-webkit-scrollbar{display:none}
+.picker button{flex:none;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 6px;border-radius:12px;border:1px solid var(--rule);background:var(--surface);font-weight:700;font-size:14px}
+.picker img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.picker button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.chips button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:none;font-size:13px;color:var(--ink-2)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.boardhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+.boardhead h3{margin:0;font:800 20px var(--sans);letter-spacing:-.03em}
+.boardhead span{font-size:12.5px;color:var(--dim)}
+.mycard{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 12px;border-radius:var(--r);background:var(--ink);color:var(--bg)}
+.mycard .big{font:600 26px var(--mono);letter-spacing:-.02em}
+.mycard .big small{font-size:14px}
+.mycard .lbl{font-size:12px;opacity:.7}
+.mycard .val{margin-left:auto;text-align:right}
+.rank{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.rank td{padding:12px 14px;border-top:1px solid var(--rule);font-size:14.5px}
+.rank tr:first-child td{border-top:0}
+.rank td.n{width:62px;font:600 13px var(--mono);color:var(--dim);white-space:nowrap}
+.rank td.n i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--rule-2)}
+.rank tr.p1 td.n i{background:var(--gold)} .rank tr.p2 td.n i{background:var(--silver)} .rank tr.p3 td.n i{background:var(--bronze)}
+.rank tr.p1 td.who{font-weight:800}
+.rank td.who{word-break:break-all}
+.rank td.s{text-align:right;font:600 14.5px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank tr.you td{background:var(--mine)}
+.rank tr.you td.who::after{content:"나";margin-left:8px;padding:1px 6px;border-radius:5px;background:var(--accent);color:#fff;font-size:11px;font-weight:800}
+.rank td.empty{padding:34px 16px;text-align:center;color:var(--dim)}
+.sk td{height:47px}
+.sk td::before{content:"";display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--sunk),var(--rule),var(--sunk));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
 
-<header>
-  <h1>게임 허브</h1>
-  <nav class="acct">
-    <span id="out"><button id="open-login" class="ghost sm">로그인</button><button id="open-reg" class="solid sm">회원가입</button></span>
-    <span id="in" hidden><span id="me"></span> · <button id="logout" class="link">로그아웃</button></span>
-  </nav>
-</header>
+/* 내 정보 (폰) */
+.me{display:grid;gap:14px;max-width:520px}
+.me .who-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--rule)}
+.me .ava{width:52px;height:52px;font-size:20px}
+.me h2{margin:0;font:800 22px var(--sans);letter-spacing:-.03em}
+.me p{margin:2px 0 0;color:var(--dim);font-size:13px}
+.me ul{list-style:none;margin:0;padding:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.me li{display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border-top:1px solid var(--rule);font-size:14px}
+.me li:first-child{border-top:0}
+.me li b{font:600 14px var(--mono);white-space:nowrap}
 
-<section class="games" aria-label="게임">
-  <a class="game jj" href="/jjapbird/">
-    <span class="go">플레이 →</span>
-    <h2>짭새의 모험</h2>
-    <p>서부경찰서에서 쫓겨난 전설의 짭새. 국세횡령왕 자리를 되찾으려면 꼭대기까지 날아올라야 한다.</p>
-    <div class="alt-ruler" aria-label="단계별 고도">
-      <span style="--w:140">0<i>도시 폐허</i></span><span style="--w:150">140<i>공사장</i></span><span style="--w:160">290<i>공중 정원</i></span><span style="--w:170">450<i>성층권</i></span>
-    </div>
-  </a>
-  <a class="game pig" href="/pig/">
-    <span class="go">플레이 →</span>
-    <p class="kicker">공물 창 너머의 용</p>
-    <h2>돼지 강화하기</h2>
-    <p>망치로 두드려 돼지를 강화하고, 매일 공물을 채워 하루를 넘긴다. 며칠까지 버틸 수 있을까.</p>
-  </a>
-  <a class="game flick" href="/flick/">
-    <span class="go">플레이 →</span>
-    <p class="kicker">병뚜껑 튕기기</p>
-    <h2>FLICK</h2>
-    <p>새총으로 병뚜껑을 날려 책상을 떠나 마당, 골목, 고속도로를 지나 포탈 너머 우주까지. 멀리 갈수록 보증금이 쌓인다.</p>
-    <div class="alt-ruler" aria-label="구간">
-      <span style="--w:1">책상<i>방 안</i></span><span style="--w:1">마당<i>창문 밖</i></span><span style="--w:1">골목<i>편의점 앞</i></span><span style="--w:1">고속도로<i>포탈</i></span><span style="--w:1">우주<i>차원의 틈</i></span>
-    </div>
-  </a>
-</section>
+/* ---------- 폰 ---------- */
+@media (max-width:699px){
+  .gate{grid-template-rows:24vh auto}
+  .entry{gap:16px;padding-top:20px}
+  .entry h1{font-size:26px;margin:14px 0 6px}
+  .entry .lead{font-size:14px}
+  .field input{height:46px}
+  .reel figcaption{padding:36px 10px 10px}
+  .reel figcaption span{display:none}
+  .reel figcaption b{font-size:16px}
+  .ticker{display:none}
+  .who .name{display:none}
+}
+/* ---------- 패드 ---------- */
+@media (min-width:700px){
+  .gate{grid-template-rows:minmax(300px,44vh) auto}
+  .entry{max-width:440px;padding-top:36px}
+  .top .tabs{display:flex;gap:4px;margin-left:18px}
+  .top .tabs a{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:9px;text-decoration:none;font-weight:650;font-size:14px;color:var(--dim)}
+  .top .tabs a[aria-current="page"]{color:var(--ink);background:var(--sunk)}
+  .tabbar{display:none}
+  main{padding:28px max(28px,var(--safe-r)) 48px max(28px,var(--safe-l))}
+  .grid{grid-template-columns:1fr 1fr;gap:18px}
+  .grid .card.lead{grid-column:1/-1;grid-template-columns:1.35fr 1fr;grid-template-rows:auto}
+  .grid .card.lead figure{aspect-ratio:auto;min-height:260px}
+  .grid .card.lead .body{padding:22px 22px 20px;align-content:center}
+  .grid .card.lead h3{font-size:28px}
+  .hello h2{font-size:28px}
+  .picker{margin:0;padding:0}
+}
+/* ---------- 컴퓨터 ---------- */
+@media (min-width:1100px){
+  .gate{grid-template-columns:1.25fr 1fr;grid-template-rows:100dvh}
+  .reel:hover figure{flex-grow:.8}
+  .reel figure:hover{flex-grow:1.6}
+  .entry{max-width:420px;padding:48px}
+  .entry h1{font-size:34px}
+  .top{display:none}
+  .side{display:flex;flex-direction:column;gap:28px;position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:28px 18px 20px;border-right:1px solid var(--rule);background:var(--surface);overflow:auto}
+  .side .mark{padding:0 8px}
+  .side nav{display:grid;gap:2px}
+  .side nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 10px;border-radius:9px;text-decoration:none;font-weight:650;color:var(--ink-2)}
+  .side nav a:hover{background:var(--sunk)}
+  .side nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+  .side .games-mini{display:grid;gap:2px}
+  .side .games-mini p{margin:0 0 6px 10px;font-size:11.5px;font-weight:700;color:var(--dim)}
+  .side .games-mini a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:9px;text-decoration:none;font-size:14px;color:var(--ink-2)}
+  .side .games-mini a:hover{background:var(--sunk);color:var(--ink)}
+  .side .games-mini img{width:28px;height:28px;border-radius:6px;object-fit:cover}
+  .side .acct{margin-top:auto;display:grid;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--rule);background:var(--bg)}
+  .side .acct .row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;min-width:0}
+  .side .acct small{display:block;font-weight:500;color:var(--dim);font-size:12px}
+  main{margin-left:var(--side);padding:40px 48px 64px;max-width:calc(var(--side) + 1180px)}
+  .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid .card.lead{grid-column:auto;grid-template-columns:none;grid-template-rows:auto 1fr}
+  .grid .card.lead figure{aspect-ratio:16/9;min-height:0}
+  .grid .card.lead .body{padding:14px 16px 16px;align-content:start}
+  .grid .card.lead h3{font-size:21px}
+  .hello h2{font-size:32px}
+  .digest-h{display:flex}
+  .digest{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .digest section{border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);overflow:hidden}
+  .digest header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--rule);font-weight:750;font-size:14px}
+  .digest header i{width:8px;height:8px;border-radius:2px;background:var(--key)}
+  .digest header small{margin-left:auto;font-weight:500;color:var(--dim);font-size:12px}
+  .digest ol{list-style:none;margin:0;padding:4px 0}
+  .digest li{display:flex;gap:10px;padding:8px 14px;font-size:14px}
+  .digest li span:first-child{width:18px;font:600 12px/1.9 var(--mono);color:var(--dim)}
+  .digest li b{margin-left:auto;font:600 13.5px var(--mono)}
+  .digest li.none{color:var(--dim);font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
 
-<dialog id="auth" aria-labelledby="auth-h">
-  <form id="auth-form" method="dialog">
-    <button type="button" class="x" id="auth-close" aria-label="닫기">×</button>
-    <h3 id="auth-h">로그인</h3>
-    <p class="hint">로그인하면 게임 기록이 기록판에 자동으로 올라갑니다.</p>
-    <label for="id">아이디<input id="id" maxlength="12" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="2~12자" required></label>
-    <label for="pin">비밀번호 (숫자 4자리)<input id="pin" inputmode="numeric" maxlength="4" type="password" autocomplete="current-password" placeholder="0000" required></label>
-    <p id="msg" role="alert"></p>
-    <button id="auth-go" class="solid" type="submit">로그인</button>
-    <p class="switch"><span id="sw-text">처음이세요?</span> <button type="button" id="sw" class="link">회원가입</button></p>
-  </form>
-</dialog>
-
-<section class="board" aria-labelledby="board-h">
-  <h3 id="board-h">기록판</h3>
-  <div class="tabs" id="tabs">
-    <button data-b="jj-0">도시 폐허</button><button data-b="jj-1">공사장</button><button data-b="jj-2">공중 정원</button><button data-b="jj-3">성층권</button>
-    <button data-b="jj-full">전체 이어서</button><button data-b="jj-hard">하드코어</button>
-    <span class="sep" aria-hidden="true"></span><button data-b="pig">돼지 강화</button>
-    <span class="sep" aria-hidden="true"></span><button data-b="flick">FLICK</button>
+<!-- 입장 -->
+<div class="gate" id="gate" hidden>
+  <div class="reel" aria-hidden="true">
+    <div class="ticker" id="ticker" hidden></div>
+    <figure><img src="/assets/jj.webp" alt=""><figcaption><b>짭새의 모험</b><span>꼭대기까지 날아올라라</span></figcaption></figure>
+    <figure><img src="/assets/pig.webp" alt="" style="object-position:18% 50%"><figcaption><b>돼지 강화하기</b><span>며칠까지 버틸 수 있을까</span></figcaption></figure>
+    <figure><img src="/assets/flick-tall.webp" alt=""><figcaption><b>FLICK</b><span>병뚜껑 하나로 우주까지</span></figcaption></figure>
   </div>
-  <p class="unit" id="unit"></p>
-  <table><tbody id="rank"></tbody></table>
-</section>
+  <div class="entry">
+    <div>
+      <span class="mark"><i><b></b><b></b><b></b></i>게임 허브</span>
+      <h1>한 판 하고 갈래요?</h1>
+      <p class="lead">아이디와 숫자 네 자리면 끝이에요. 세 게임 기록이 한 계정에 모여요.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="입장 방법">
+      <button role="tab" id="t-login" aria-selected="true" aria-controls="auth" type="button">로그인</button>
+      <button role="tab" id="t-reg" aria-selected="false" aria-controls="auth" type="button">회원가입</button>
+    </div>
+    <form class="auth" id="auth" novalidate>
+      <label class="field"><span>아이디</span>
+        <input id="f-id" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="2~12자" required></label>
+      <label class="field"><span>비밀번호 (숫자 4자리)</span>
+        <input id="f-pin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••" required></label>
+      <label class="field" id="f-pin2-wrap" hidden><span>비밀번호 확인</span>
+        <input id="f-pin2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn primary" id="submit" type="submit">로그인</button>
+    </form>
+    <div class="or">또는</div>
+    <div class="guest">
+      <button class="btn line" id="guest" type="button">비회원으로 시작</button>
+      <p>게임은 똑같이 할 수 있어요. 기록판에 이름만 안 남아요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 허브 -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="mark" href="#games"><i><b></b><b></b><b></b></i>게임 허브</a>
+    <nav aria-label="메뉴">
+      <a href="#games" data-nav="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>게임</a>
+      <a href="#board" data-nav="board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>기록판</a>
+    </nav>
+    <div class="games-mini" id="side-games"></div>
+    <div class="acct" id="side-acct"></div>
+  </aside>
+
+  <header class="top">
+    <a class="mark" href="#games"><i><b></b><b></b><b></b></i>게임 허브</a>
+    <nav class="tabs" aria-label="메뉴">
+      <a href="#games" data-nav="games">게임</a><a href="#board" data-nav="board">기록판</a>
+    </nav>
+    <div class="who" id="top-who"></div>
+  </header>
+
+  <main>
+    <section class="view" id="v-games" aria-labelledby="hello-h">
+      <div class="hello"><h2 id="hello-h"></h2><p id="hello-p"></p></div>
+      <div class="notice" id="guest-note" hidden><span>지금은 비회원이에요. 로그인하면 기록판에 이름이 올라가요.</span><button class="btn sm primary" data-login type="button">로그인</button></div>
+      <div class="grid" id="cards"></div>
+      <div class="section-h digest-h"><h3>지금 순위</h3><a href="#board">기록판 전체 보기 →</a></div>
+      <div class="digest" id="digest"></div>
+    </section>
+
+    <section class="view" id="v-board" aria-labelledby="board-h" hidden>
+      <div class="hello"><h2 id="board-h">기록판</h2><p>게임마다 상위 50명까지 보여요.</p></div>
+      <div class="picker" id="picker" role="group" aria-label="게임 고르기"></div>
+      <div class="chips" id="chips" role="group" aria-label="게임판"></div>
+      <div class="boardhead"><h3 id="bh-title"></h3><span id="bh-unit"></span></div>
+      <div id="mycard"></div>
+      <table class="rank"><tbody id="rank"></tbody></table>
+    </section>
+
+    <section class="view" id="v-me" hidden>
+      <div class="me" id="me"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="메뉴">
+    <a href="#games" data-nav="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>게임</a>
+    <a href="#board" data-nav="board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>기록판</a>
+    <a href="#me" data-nav="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>내 정보</a>
+  </nav>
+</div>
 
 <script>
-const $=id=>document.getElementById(id), L=localStorage;
-const api=async(a,body)=>{const r=await fetch('/api?a='+a,body?{method:'POST',body:JSON.stringify(body)}:{});const j=await r.json().catch(()=>({error:'서버에 연결하지 못했습니다'}));if(!r.ok)throw new Error(j.error);return j};
-const show=()=>{const id=L.getItem('hub-id'),tok=L.getItem('hub-token');$('out').hidden=!!tok;$('in').hidden=!tok;$('me').innerHTML=id?'<b></b> 님':'';if(id)$('me').firstChild.textContent=id};
-let mode='login';
-const open=m=>{mode=m;const reg=m==='register';$('auth-h').textContent=$('auth-go').textContent=reg?'회원가입':'로그인';
-  $('sw-text').textContent=reg?'이미 아이디가 있나요?':'처음이세요?';$('sw').textContent=reg?'로그인':'회원가입';
-  $('pin').autocomplete=reg?'new-password':'current-password';$('msg').textContent='';if(!$('auth').open)$('auth').showModal();$('id').focus()};
-$('open-login').onclick=()=>open('login');$('open-reg').onclick=()=>open('register');
-$('sw').onclick=()=>open(mode==='login'?'register':'login');
-$('auth-close').onclick=()=>$('auth').close();
-$('auth-form').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';
-  try{const j=await api(mode,{id:$('id').value.trim(),pin:$('pin').value});L.setItem('hub-token',j.token);L.setItem('hub-id',j.id);$('pin').value='';$('auth').close();show();rank()}
-  catch(e){$('msg').textContent=e.message}};
-$('logout').onclick=()=>{L.removeItem('hub-token');L.removeItem('hub-id');show();rank()};
-const esc=s=>s.replace(/[<&>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-// FLICK 거리: 게임 속 표시와 같게. 지구는 1칸 = 5cm, 포탈(1500칸) 너머는 1칸 = 10km
-const flickDist=v=>{const u=v/10;if(u<1500){const cm=u*5;return cm<100?cm.toFixed(1)+' cm':(cm/100).toFixed(2)+' m'}const km=(u-1500)*10+0.075;return km<1?(km*1000).toFixed(2)+' m':Math.round(km).toLocaleString('en-US')+' km'};
-const fmt=(b,s)=>b==='pig'?'Day '+s:b==='flick'?flickDist(s):Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0');
-let board=L.getItem('hub-board')||'jj-0';
-async function rank(){
-  document.querySelectorAll('#tabs button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===board));
-  $('unit').textContent=board==='pig'?'오래 버틴 날 수 순 · 상위 50명':board==='flick'?'가장 멀리 날린 거리 순 · 상위 50명':'클리어 시간 빠른 순 · 상위 50명';
-  const b=board;$('rank').innerHTML='';
-  try{const{rows}=await api('rank&board='+b);if(b!==board)return;const me=L.getItem('hub-id');
-    $('rank').innerHTML=rows.length?rows.map((r,i)=>`<tr class="${i<3?'top':''} ${r.id===me?'mine':''}"><td class="n">${i+1}</td><td class="who">${esc(r.id)}</td><td class="s">${fmt(b,r.score)}</td></tr>`).join(''):'<tr><td class="empty">아직 기록이 없습니다. 첫 기록의 주인이 되어 보세요.</td></tr>'}
-  catch(e){$('rank').innerHTML='<tr><td class="empty"></td></tr>';$('rank').querySelector('td').textContent=e.message}}
-$('tabs').onclick=e=>{const b=e.target.dataset?.b;if(!b)return;board=b;try{L.setItem('hub-board',b)}catch{}rank()};
-show();rank();
-try{if(!L.getItem('hub-token')&&!sessionStorage.getItem('hub-asked')){sessionStorage.setItem('hub-asked','1');open('login')}}catch{}
-</script></main></body></html>
+const $ = (id) => document.getElementById(id);
+const L = localStorage, SS = sessionStorage;
+const esc = (s) => String(s).replace(/[<&>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const wide = () => matchMedia('(min-width:700px)').matches;
+
+// 기록 표시: 게임 안과 같은 단위로
+const time = (s) => Math.floor(s / 60) + ':' + (s % 60).toFixed(2).padStart(5, '0');
+const day = (s) => 'Day ' + s;
+const dist = (v) => { const u = v / 10; if (u < 1500) { const cm = u * 5; return cm < 100 ? cm.toFixed(1) + ' cm' : (cm / 100).toFixed(2) + ' m'; }
+  const km = (u - 1500) * 10 + 0.075; return km < 1 ? (km * 1000).toFixed(2) + ' m' : Math.round(km).toLocaleString('en-US') + ' km'; };
+
+const GAMES = [
+  { key: 'jj', name: '짭새의 모험', href: '/jjapbird/', img: '/assets/jj.webp', color: 'var(--jj)', genre: '3D 비행 · 타임어택',
+    line: '서부경찰서에서 쫓겨난 전설의 짭새. 꼭대기까지 날아올라 국세횡령왕 자리를 되찾아라.',
+    fmt: time, unit: '클리어 시간이 빠른 순',
+    boards: [['jj-full', '전체 코스'], ['jj-0', '도시 폐허'], ['jj-1', '공사장'], ['jj-2', '공중 정원'], ['jj-3', '성층권'], ['jj-hard', '하드코어']] },
+  { key: 'pig', name: '돼지 강화하기', href: '/pig/', img: '/assets/pig.webp', pos: '18% 50%', color: 'var(--pig)', genre: '강화 · 생존',
+    line: '망치로 두드려 돼지를 강화하고, 매일 공물을 채워 하루를 넘긴다.',
+    fmt: day, unit: '오래 버틴 날이 많은 순', boards: [['pig', '최고 Day']] },
+  { key: 'flick', name: 'FLICK', href: '/flick/', img: '/assets/flick.webp', pix: true, color: 'var(--flick)', genre: '픽셀 · 방치형 물리',
+    line: '새총으로 병뚜껑을 날려 방에서 골목, 고속도로를 지나 포탈 너머 우주까지.',
+    fmt: dist, unit: '멀리 날린 거리 순', boards: [['flick', '최장 거리']] },
+];
+const byBoard = {}; GAMES.forEach((g) => g.boards.forEach(([b, n]) => (byBoard[b] = { g, n })));
+const imgAttr = (g) => (g.pix ? ' class="pix"' : '') + (g.pos ? ` style="object-position:${g.pos}"` : '');
+
+// ---------- 계정 ----------
+// 토큰은 "아이디.만료시각.서명". 만료가 지났으면 버리고 입장 화면부터.
+function session() {
+  const t = L.getItem('hub-token'), id = L.getItem('hub-id');
+  if (!t || !id) return null;
+  const exp = +t.split('.')[1];
+  if (!exp || exp < Date.now()) { L.removeItem('hub-token'); L.removeItem('hub-id'); return null; }
+  return { id, token: t };
+}
+async function api(a, body) {
+  let r;
+  try { r = await fetch('/api?a=' + a, body ? { method: 'POST', body: JSON.stringify(body) } : {}); }
+  catch { throw new Error('서버에 연결하지 못했어요. 잠시 후 다시 해 주세요.'); }
+  const j = await r.json().catch(() => ({ error: '서버에 연결하지 못했어요. 잠시 후 다시 해 주세요.' }));
+  if (!r.ok) throw new Error(j.error || '문제가 생겼어요');
+  return j;
+}
+
+// ---------- 입장 화면 ----------
+let mode = 'login';
+function setMode(m) {
+  mode = m;
+  $('t-login').setAttribute('aria-selected', m === 'login'); $('t-reg').setAttribute('aria-selected', m === 'register');
+  $('f-pin2-wrap').hidden = m !== 'register';
+  $('f-pin').autocomplete = m === 'register' ? 'new-password' : 'current-password';
+  $('submit').textContent = m === 'register' ? '가입하고 시작' : '로그인';
+  $('err').textContent = '';
+}
+$('t-login').onclick = () => setMode('login');
+$('t-reg').onclick = () => setMode('register');
+for (const el of [$('f-pin'), $('f-pin2')]) el.addEventListener('input', () => (el.value = el.value.replace(/\D/g, '').slice(0, 4)));
+
+$('auth').onsubmit = async (e) => {
+  e.preventDefault();
+  const id = $('f-id').value.trim(), pin = $('f-pin').value;
+  const fail = (m, el) => { $('err').textContent = m; if (el) el.focus(); };
+  if (!/^[0-9A-Za-z가-힣_]{2,12}$/.test(id)) return fail('아이디는 2~12자, 한글·영문·숫자·_ 만 쓸 수 있어요.', $('f-id'));
+  if (!/^\d{4}$/.test(pin)) return fail('비밀번호는 숫자 4자리예요.', $('f-pin'));
+  if (mode === 'register' && $('f-pin2').value !== pin) return fail('비밀번호 확인이 달라요.', $('f-pin2'));
+  $('submit').disabled = true; $('err').textContent = '';
+  try {
+    const j = await api(mode, { id, pin });
+    L.setItem('hub-token', j.token); L.setItem('hub-id', j.id); SS.removeItem('hub-guest');
+    $('f-pin').value = $('f-pin2').value = '';
+    enter();
+  } catch (x) { fail(x.message); }
+  finally { $('submit').disabled = false; }
+};
+$('guest').onclick = () => { SS.setItem('hub-guest', '1'); enter(); };
+
+function showGate() {
+  setMode('login');
+  $('guest').textContent = SS.getItem('hub-guest') ? '비회원으로 계속' : '비회원으로 시작';
+  $('gate').hidden = false; $('gate').classList.remove('leaving');
+  document.documentElement.style.overflow = 'hidden';
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('f-id').focus(), 50);
+  ticker();
+}
+function enter() {
+  const g = $('gate');
+  if (!g.hidden) { g.classList.add('leaving'); setTimeout(() => { g.hidden = true; }, 300); }
+  document.documentElement.style.overflow = '';
+  $('app').hidden = false;
+  renderAccount(); route(); loadTops();
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-login]')) showGate();
+  if (e.target.closest('[data-logout]')) { L.removeItem('hub-token'); L.removeItem('hub-id'); SS.removeItem('hub-guest'); $('app').hidden = true; showGate(); }
+  const a = e.target.closest('[data-game]'); if (a) try { L.setItem('hub-last', a.dataset.game); } catch {}
+  const p = e.target.closest('[data-pick]'); if (p) { board = p.dataset.pick; try { L.setItem('hub-board', board); } catch {} loadBoard(); }
+});
+
+// ---------- 화면 ----------
+function renderAccount() {
+  const s = session();
+  const ini = s ? esc([...s.id][0].toUpperCase()) : '';
+  $('top-who').innerHTML = s
+    ? `<a class="who" href="#me" style="margin:0"><span class="ava" aria-hidden="true">${ini}</span><span class="name">${esc(s.id)}</span></a>${wide() ? '<button class="btn sm line" data-logout type="button">로그아웃</button>' : ''}`
+    : `<button class="btn sm primary" data-login type="button">로그인</button>`;
+  $('side-acct').innerHTML = s
+    ? `<div class="row"><span class="ava" aria-hidden="true">${ini}</span><div>${esc(s.id)}<small>기록이 자동으로 올라가요</small></div></div><button class="btn sm line" data-logout type="button">로그아웃</button>`
+    : `<div class="row"><span class="ava guest" aria-hidden="true">?</span><div>비회원<small>기록이 남지 않아요</small></div></div><button class="btn sm primary" data-login type="button">로그인 · 가입</button>`;
+  $('me').innerHTML = s
+    ? `<div class="who-card"><span class="ava" aria-hidden="true">${ini}</span><div><h2>${esc(s.id)}</h2><p>게임 기록이 기록판에 자동으로 올라가요</p></div></div>
+       <ul id="me-best"></ul><button class="btn line" data-logout type="button">로그아웃</button>`
+    : `<div class="who-card"><span class="ava guest" aria-hidden="true">?</span><div><h2>비회원</h2><p>로그인하면 세 게임 기록이 한 곳에 모여요</p></div></div>
+       <button class="btn primary" data-login type="button">로그인 · 회원가입</button>`;
+  $('guest-note').hidden = !!s;
+  const h = new Date().getHours();
+  const when = h < 6 ? '늦은 밤이네요' : h < 12 ? '좋은 아침이에요' : h < 18 ? '오후에도 한 판' : '오늘 하루 수고했어요';
+  $('hello-h').textContent = s ? `${s.id} 님, ${when}` : '어떤 게임부터 할까요?';
+  $('hello-p').textContent = s ? (L.getItem('hub-last') ? '하던 게임이 맨 앞에 있어요.' : '세 게임 모두 바로 할 수 있어요.') : '세 게임 모두 바로 할 수 있어요.';
+  renderCards();
+}
+
+let tops = {}; // 게임판 → 상위 기록
+function renderCards() {
+  const last = L.getItem('hub-last');
+  const order = [...GAMES].sort((a, b) => (b.key === last) - (a.key === last));
+  const me = session()?.id;
+  $('cards').innerHTML = order.map((g, i) => {
+    const b = g.boards[0][0], rows = tops[b];
+    const top = rows?.[0], mi = me && rows ? rows.findIndex((r) => r.id === me) : -1;
+    const wait = '<span class="num">···</span>';
+    return `<a class="card${i === 0 ? ' lead' : ''}" href="${g.href}" data-game="${g.key}" style="--key:${g.color}">
+      <figure><img src="${g.img}" alt=""${imgAttr(g)}>
+        ${g.key === last ? '<span class="badge">이어서 하기</span>' : ''}<span class="play">플레이 ▸</span></figure>
+      <div class="body"><span class="genre">${g.genre}</span><h3>${g.name}</h3><p>${g.line}</p>
+        <dl class="stats">
+          <div><dt>${g.boards[0][1]} 1위</dt><dd>${!rows ? wait : top ? `${g.fmt(top.score)}<small>${esc(top.id)}</small>` : '<small>아직 없음</small>'}</dd></div>
+          <div><dt>내 기록</dt><dd>${!me ? '<small>로그인하면 보여요</small>' : !rows ? wait : mi >= 0 ? `${g.fmt(rows[mi].score)}<small>${mi + 1}위</small>` : '—'}</dd></div>
+        </dl></div></a>`;
+  }).join('');
+  $('side-games').innerHTML = '<p>바로 하기</p>' + GAMES.map((g) => `<a href="${g.href}" data-game="${g.key}"><img src="${g.img}" alt=""${imgAttr(g)}>${g.name}</a>`).join('');
+  $('digest').innerHTML = GAMES.map((g) => {
+    const [b, n] = g.boards[0], rows = tops[b];
+    const li = !rows ? '<li class="none">불러오는 중…</li>' : rows.length ? rows.slice(0, 5).map((r, i) => `<li><span>${i + 1}</span><span>${esc(r.id)}</span><b>${g.fmt(r.score)}</b></li>`).join('') : '<li class="none">첫 기록의 주인이 되어 보세요</li>';
+    return `<section style="--key:${g.color}"><header><i></i>${g.name}<small>${n}</small></header><ol>${li}</ol></section>`;
+  }).join('');
+  const mb = $('me-best');
+  if (mb) mb.innerHTML = GAMES.map((g) => { const rows = tops[g.boards[0][0]]; const k = rows ? rows.findIndex((r) => r.id === me) : -1;
+    return `<li><span>${g.name} · ${g.boards[0][1]}</span><b>${k >= 0 ? g.fmt(rows[k].score) + ' · ' + (k + 1) + '위' : '—'}</b></li>`; }).join('');
+}
+
+async function loadTops() {
+  await Promise.all(GAMES.map(async (g) => { const b = g.boards[0][0];
+    try { tops[b] = (await api('rank&board=' + b)).rows; } catch { tops[b] = []; } }));
+  renderCards();
+}
+async function ticker() {
+  const parts = [];
+  await Promise.all(GAMES.map(async (g) => { try { const { rows } = await api('rank&board=' + g.boards[0][0]);
+    if (rows[0]) parts.push(`<span><em>1위</em>${g.name} · ${esc(rows[0].id)} <span class="num">${g.fmt(rows[0].score)}</span></span>`); } catch {} }));
+  $('ticker').innerHTML = parts.join(''); $('ticker').hidden = !parts.length;
+}
+
+// ---------- 기록판 ----------
+let board = byBoard[L.getItem('hub-board')] ? L.getItem('hub-board') : 'jj-full';
+function renderBoardNav() {
+  const g = byBoard[board].g;
+  $('picker').innerHTML = GAMES.map((x) => `<button type="button" aria-pressed="${x === g}" data-pick="${x.boards[0][0]}"><img src="${x.img}" alt=""${imgAttr(x)}>${x.name}</button>`).join('');
+  $('chips').innerHTML = g.boards.map(([b, n]) => `<button type="button" aria-pressed="${b === board}" data-pick="${b}">${n}</button>`).join('');
+  $('chips').hidden = g.boards.length < 2;
+  $('bh-title').textContent = g.name + (g.boards.length > 1 ? ' · ' + byBoard[board].n : '');
+  $('bh-unit').textContent = g.unit + ' · 상위 50명';
+}
+async function loadBoard() {
+  renderBoardNav();
+  const b = board, { g } = byBoard[b], me = session()?.id;
+  $('rank').innerHTML = '<tr class="sk"><td></td></tr>'.repeat(6); $('mycard').innerHTML = '';
+  try {
+    const { rows } = await api('rank&board=' + b); if (b !== board) return;
+    const mi = me ? rows.findIndex((r) => r.id === me) : -1;
+    $('mycard').innerHTML = !me
+      ? `<div class="notice"><span>로그인하면 내 순위가 여기 보여요.</span><button class="btn sm primary" data-login type="button">로그인</button></div>`
+      : `<div class="mycard"><div><div class="lbl">내 순위</div><div class="big">${mi >= 0 ? `${mi + 1}<small>위</small>` : '—'}</div></div>
+         <div class="val"><div class="lbl">${mi >= 0 ? '내 기록' : '기록이 없거나 50위 밖이에요'}</div><div class="num" style="font-weight:600">${mi >= 0 ? g.fmt(rows[mi].score) : ''}</div></div></div>`;
+    $('rank').innerHTML = rows.length
+      ? rows.map((r, i) => `<tr class="${i < 3 ? 'p' + (i + 1) : ''}${i === mi ? ' you' : ''}"><td class="n"><i></i>${String(i + 1).padStart(2, '0')}</td><td class="who">${esc(r.id)}</td><td class="s">${g.fmt(r.score)}</td></tr>`).join('')
+      : `<tr><td class="empty" colspan="3">아직 기록이 없어요. <a href="${g.href}" data-game="${g.key}">첫 기록의 주인이 되어 보세요 →</a></td></tr>`;
+  } catch (x) {
+    if (b !== board) return;
+    $('rank').innerHTML = `<tr><td class="empty" colspan="3">${esc(x.message)}<br><br><button class="btn sm line" type="button" onclick="loadBoard()">다시 시도</button></td></tr>`;
+  }
+}
+
+// ---------- 주소(#games, #board, #me)로 화면 전환: 뒤로 가기도 그대로 ----------
+function route() {
+  let v = location.hash.slice(1);
+  if (!['games', 'board', 'me'].includes(v)) v = 'games';
+  if (v === 'me' && wide()) v = 'games';  // 패드·컴퓨터는 계정이 위 바/사이드바에 있다
+  for (const k of ['games', 'board', 'me']) $('v-' + k).hidden = k !== v;
+  document.querySelectorAll('[data-nav]').forEach((a) => (a.dataset.nav === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (v === 'board') loadBoard();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { if (!$('app').hidden) route(); });
+
+// 첫 화면: 로그인돼 있거나 이번 방문에 비회원을 골랐으면 입장 화면을 건너뛴다
+if (session() || SS.getItem('hub-guest')) enter(); else showGate();
+</script>
+</body></html>
