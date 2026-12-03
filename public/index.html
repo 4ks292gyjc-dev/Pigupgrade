@@ -107,7 +107,7 @@ td.empty{color:var(--dim);text-align:left;padding:20px 4px}
     <h2>돼지 강화하기</h2>
     <p>망치로 두드려 돼지를 강화하고, 매일 공물을 채워 하루를 넘긴다. 며칠까지 버틸 수 있을까.</p>
   </a>
-  <a class="game flick" href="https://4ks292gyjc-dev.github.io/dopamine/">
+  <a class="game flick" href="/flick/">
     <span class="go">플레이 →</span>
     <p class="kicker">병뚜껑 튕기기</p>
     <h2>FLICK</h2>
@@ -137,6 +137,7 @@ td.empty{color:var(--dim);text-align:left;padding:20px 4px}
     <button data-b="jj-0">도시 폐허</button><button data-b="jj-1">공사장</button><button data-b="jj-2">공중 정원</button><button data-b="jj-3">성층권</button>
     <button data-b="jj-full">전체 이어서</button><button data-b="jj-hard">하드코어</button>
     <span class="sep" aria-hidden="true"></span><button data-b="pig">돼지 강화</button>
+    <span class="sep" aria-hidden="true"></span><button data-b="flick">FLICK</button>
   </div>
   <p class="unit" id="unit"></p>
   <table><tbody id="rank"></tbody></table>
@@ -158,11 +159,13 @@ $('auth-form').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';
   catch(e){$('msg').textContent=e.message}};
 $('logout').onclick=()=>{L.removeItem('hub-token');L.removeItem('hub-id');show();rank()};
 const esc=s=>s.replace(/[<&>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const fmt=(b,s)=>b==='pig'?'Day '+s:Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0');
+// FLICK 거리: 게임 속 표시와 같게. 지구는 1칸 = 5cm, 포탈(1500칸) 너머는 1칸 = 10km
+const flickDist=v=>{const u=v/10;if(u<1500){const cm=u*5;return cm<100?cm.toFixed(1)+' cm':(cm/100).toFixed(2)+' m'}const km=(u-1500)*10+0.075;return km<1?(km*1000).toFixed(2)+' m':Math.round(km).toLocaleString('en-US')+' km'};
+const fmt=(b,s)=>b==='pig'?'Day '+s:b==='flick'?flickDist(s):Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0');
 let board=L.getItem('hub-board')||'jj-0';
 async function rank(){
   document.querySelectorAll('#tabs button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.b===board));
-  $('unit').textContent=board==='pig'?'오래 버틴 날 수 순 · 상위 50명':'클리어 시간 빠른 순 · 상위 50명';
+  $('unit').textContent=board==='pig'?'오래 버틴 날 수 순 · 상위 50명':board==='flick'?'가장 멀리 날린 거리 순 · 상위 50명':'클리어 시간 빠른 순 · 상위 50명';
   const b=board;$('rank').innerHTML='';
   try{const{rows}=await api('rank&board='+b);if(b!==board)return;const me=L.getItem('hub-id');
     $('rank').innerHTML=rows.length?rows.map((r,i)=>`<tr class="${i<3?'top':''} ${r.id===me?'mine':''}"><td class="n">${i+1}</td><td class="who">${esc(r.id)}</td><td class="s">${fmt(b,r.score)}</td></tr>`).join(''):'<tr><td class="empty">아직 기록이 없습니다. 첫 기록의 주인이 되어 보세요.</td></tr>'}

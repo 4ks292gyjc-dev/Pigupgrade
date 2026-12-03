@@ -14,9 +14,10 @@ const redis = async (...cmd) => {
 };
 
 // 게임판: 이름 → 정렬 방향. jj-* = 클리어 시간(초, 낮을수록), pig = 최고 Day(높을수록)
-const BOARDS = { 'jj-0': 'LT', 'jj-1': 'LT', 'jj-2': 'LT', 'jj-3': 'LT', 'jj-full': 'LT', 'jj-hard': 'LT', pig: 'GT' };
+// flick = 가장 멀리 날린 거리(코스 0.1칸 단위 정수, 높을수록)
+const BOARDS = { 'jj-0': 'LT', 'jj-1': 'LT', 'jj-2': 'LT', 'jj-3': 'LT', 'jj-full': 'LT', 'jj-hard': 'LT', pig: 'GT', flick: 'GT' };
 // shortcut: 점수는 클라이언트가 보내는 값을 믿고 범위만 검사한다; 부정행위가 문제되면 서버 검증 추가
-const VALID = { LT: (v) => v >= 20 && v <= 36000, GT: (v) => Number.isInteger(v) && v >= 1 && v <= 500 };
+const VALID = { LT: (v) => v >= 20 && v <= 36000, GT: (v, b) => Number.isInteger(v) && v >= 1 && v <= (b === 'flick' ? 1e8 : 500) };
 
 const sign = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
 const makeToken = (id) => { const p = `${id}.${Date.now() + 30 * 864e5}`; return `${p}.${sign(p)}`; };
@@ -77,7 +78,7 @@ module.exports = async (req, res) => {
       if (!id) return res.status(401).json({ error: '로그인이 필요합니다' });
       const { board, value } = body;
       const dir = BOARDS[board];
-      if (!dir || typeof value !== 'number' || !VALID[dir](value)) return res.status(400).json({ error: '잘못된 점수' });
+      if (!dir || typeof value !== 'number' || !VALID[dir](value, board)) return res.status(400).json({ error: '잘못된 점수' });
       // LT/GT: 기존 기록보다 나을 때만 갱신
       await redis('ZADD', `rank:${board}`, dir, value, id);
       return res.json({ ok: true });

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>FLICK · 병뚜껑 튕기기</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="/hub.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+/* 게임 화면 왼쪽엔 속도 게이지, 아래 왼쪽엔 안내 글이 있어 허브 탭은 아래 가운데에 둔다 */
+#hub-tab{top:auto!important;left:50%!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%);border-radius:14px!important;padding:8px 12px!important}
+</style></head><body>
+<!-- FLICK 본체는 GitHub Pages에서 그대로 불러온다(게임을 고쳐도 허브는 다시 배포할 필요 없음) -->
+<iframe id="game" src="https://4ks292gyjc-dev.github.io/dopamine/" allow="fullscreen; autoplay; gamepad" title="FLICK"></iframe>
+<script>
+// 게임이 최고 기록을 알려 오면 허브 로그인으로 기록판에 올린다(서버는 더 좋은 기록일 때만 갱신)
+addEventListener('message', (e) => {
+  if (e.origin !== 'https://4ks292gyjc-dev.github.io' || e.data?.flick !== 'best') return;
+  const v = Math.floor(Number(e.data.value));
+  if (v >= 1) hubSubmit('flick', v);
+});
+</script>
+</body></html>
