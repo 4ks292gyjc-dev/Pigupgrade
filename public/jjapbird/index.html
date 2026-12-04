@@ -4,7 +4,7 @@
 <script src="/hub.js" data-top="calc(env(safe-area-inset-top,0px) + 112px)" data-land="bottom"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>짭새의 모험</title>
+<title>독수리의 모험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -164,7 +164,7 @@
     background: #16161d; color: #ffd84d; border: 2px solid var(--coral); box-shadow: 0 6px 18px rgba(0,0,0,.35);
     transition: opacity .2s, transform .2s;
   }
-  /* 하드코어 체납 디버프: 압류 도장 모양 배지 */
+  /* 하드코어 봉투 부족 디버프: 도장 모양 배지 */
   #debuff {
     position: absolute; right: 26px; top: 92px; transform: rotate(-4deg); pointer-events: none; z-index: 1;
     display: grid; justify-items: center; padding: 6px 14px; border: 3px double #d0201c; border-radius: 8px;
@@ -625,9 +625,7 @@
 <!-- 메인 메뉴 -->
 <section id="menu" aria-labelledby="game-title">
   <div class="title-block">
-    <p class="case-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-6a6 6 0 0 1 12 0v6Z" fill="#E5383B"/><rect x="4" y="18" width="16" height="3" rx="1.5" fill="#fff"/><path d="M12 2v2M4 6l1.5 1.5M20 6l-1.5 1.5" stroke="#FFD0D0" stroke-width="2" stroke-linecap="round"/></svg>사건 파일 #636 · 서부경찰서 추방 짭새</p>
-    <h1 class="title" id="game-title"><span class="t1">짭새의</span><span class="t2">모험</span></h1>
-    <p class="tagline">전설의 짭새는 불미스러운 사고로 인하여 서부경찰서에서 쫓겨나 밑바닥 인생으로 떨어지고 말았다.... 국세횡령왕의 타이틀을 빼앗기 위한 방법은 단 하나, 꼭대기로 올라가기뿐이다!!!</p>
+    <h1 class="title" id="game-title"><span class="t1">독수리의</span><span class="t2">모험</span></h1>
     <div class="stage-pick" role="group" aria-label="단계 선택">
       <button class="chip stage-card" data-stage="0"><b class="num d0">1</b><span class="st"><b>도시 폐허</b><small>1단계 · 쉬움</small></span><span class="earned" id="earned-0">☆☆☆</span></button>
       <button class="chip stage-card" data-stage="1"><b class="num d1">2</b><span class="st"><b>공사장</b><small>2단계 · 보통</small></span><span class="earned" id="earned-1">☆☆☆</span></button>
@@ -636,7 +634,7 @@
     </div>
     <div class="stage-pick runs" role="group" aria-label="1~4단계 이어서">
       <button class="chip stage-card" data-stage="full" title="1~4단계를 한 번에, 체크포인트 있음"><b class="num dfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h5v-5h5v-5h5v-4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 8V1.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M17.5 1.8 23 4.1l-5.5 2.3Z" fill="#F4C542"/></svg></b><span class="st"><b>전체 코스</b><small>1~4단계 · 체크포인트 있음</small></span><span class="earned" id="earned-full">☆☆☆</span></button>
-      <button class="chip stage-card" data-stage="hard" title="1~4단계를 한 번에, 떨어지면 맨 처음부터"><b class="num dhard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4.7 0-8.5 3.3-8.5 7.6 0 2.5 1.3 4.5 3.2 5.7v3.7h10.6v-3.7c1.9-1.2 3.2-3.2 3.2-5.7 0-4.3-3.8-7.6-8.5-7.6Z" fill="#fff"/><ellipse cx="8.8" cy="10.6" rx="2.1" ry="2.3" fill="#8e1b1e"/><ellipse cx="15.2" cy="10.6" rx="2.1" ry="2.3" fill="#8e1b1e"/><path d="m12 13.3 1 2h-2Z" fill="#8e1b1e"/><path d="M9.6 19.5v-2.2M12 19.5v-2.2M14.4 19.5v-2.2" stroke="#8e1b1e" stroke-width="1.3" stroke-linecap="round"/></svg></b><span class="st"><b>하드코어</b><small>중간 체크 없음 · 체납 디버프</small></span><span class="earned" id="earned-hard">☆☆☆</span></button>
+      <button class="chip stage-card" data-stage="hard" title="1~4단계를 한 번에, 떨어지면 맨 처음부터"><b class="num dhard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4.7 0-8.5 3.3-8.5 7.6 0 2.5 1.3 4.5 3.2 5.7v3.7h10.6v-3.7c1.9-1.2 3.2-3.2 3.2-5.7 0-4.3-3.8-7.6-8.5-7.6Z" fill="#fff"/><ellipse cx="8.8" cy="10.6" rx="2.1" ry="2.3" fill="#8e1b1e"/><ellipse cx="15.2" cy="10.6" rx="2.1" ry="2.3" fill="#8e1b1e"/><path d="m12 13.3 1 2h-2Z" fill="#8e1b1e"/><path d="M9.6 19.5v-2.2M12 19.5v-2.2M14.4 19.5v-2.2" stroke="#8e1b1e" stroke-width="1.3" stroke-linecap="round"/></svg></b><span class="st"><b>하드코어</b><small>중간 체크 없음 · 봉투 부족 디버프</small></span><span class="earned" id="earned-hard">☆☆☆</span></button>
     </div>
     <div class="menu-row">
       <button class="btn" id="btn-start-cam">카메라로 시작</button>
@@ -744,7 +742,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="debuff" hidden><b id="debuff-name"></b><span id="debuff-info"></span></div>
   <canvas id="splat" aria-hidden="true"></canvas>
-  <div id="roast" role="status" aria-live="polite"><span class="who">👑 국세횡령왕</span><span id="roast-text"></span></div>
+  <div id="roast" role="status" aria-live="polite"><span class="who">👑 심술왕</span><span id="roast-text"></span></div>
   <div id="banner" aria-hidden="true"><span id="banner-num"></span><span id="banner-name"></span></div>
   <div id="hit-flash"></div>
 </section>
@@ -805,7 +803,7 @@
       <label class="switch"><input type="checkbox" id="set-hq">
         <span>고화질 그래픽 <small>해상도·그림자 선명하게 (폰은 배터리를 더 써요)</small></span></label>
       <label class="switch"><input type="checkbox" id="set-voice">
-        <span>음성 놀림 <small>국세횡령왕이 놀림 멘트를 소리 내어 읽어요</small></span></label>
+        <span>음성 놀림 <small>심술왕이 놀림 멘트를 소리 내어 읽어요</small></span></label>
       <label class="switch"><input type="checkbox" id="set-stamina">
         <span>체력 사용 <small>끄면 무한 체력(연습 모드)</small></span></label>
       <label><span>효과음 크기 <output id="out-volume"></output></span>
@@ -815,14 +813,14 @@
   </div>
 </section>
 
-<!-- 국세횡령왕의 도발 편지: 메뉴에 들어올 때마다 -->
+<!-- 심술왕의 도발 편지: 메뉴에 들어올 때마다 -->
 <div id="letter" class="overlay" hidden>
   <div class="letter" role="dialog" aria-labelledby="letter-to">
-    <p class="letter-to" id="letter-to">짭새에게</p>
+    <p class="letter-to" id="letter-to">독수리에게</p>
     <p id="letter-body"></p>
     <p class="letter-ps" id="letter-ps"></p>
     <p class="letter-sign" id="letter-sign"></p>
-    <button class="btn" id="letter-ok">닥쳐</button>
+    <button class="btn" id="letter-ok">두고 봐</button>
   </div>
 </div>
 
@@ -832,14 +830,14 @@
     <h2 id="locker-title">기록·꾸미기</h2>
     <div class="lk-cols">
       <div>
-        <h3>내 흑역사</h3>
-        <p class="lk-rank">계급 <b id="lk-rank">순경</b> <small id="lk-next"></small></p>
+        <h3>내 기록</h3>
+        <p class="lk-rank">계급 <b id="lk-rank">새내기</b> <small id="lk-next"></small></p>
         <dl class="record" id="lk-stats"></dl>
       </div>
       <div>
         <h3>꾸미기 <small>봉투 <b id="lk-wallet">0</b>개</small></h3>
         <div class="lk-cos" id="lk-cos"></div>
-        <p class="hint">봉투는 코스에서 모은 세금 봉투예요. 클리어 보상은 깨면 자동으로 풀려요.</p>
+        <p class="hint">봉투는 코스에서 모은 응원 봉투예요. 클리어 보상은 깨면 자동으로 풀려요.</p>
       </div>
     </div>
     <button class="btn" id="lk-close">닫기</button>
@@ -854,7 +852,7 @@
       <dt>걸린 시간</dt><dd id="clear-time">0분 00초</dd>
       <dt>추락</dt><dd id="clear-falls">0번</dd>
       <dt>시도</dt><dd id="clear-try">1번째</dd>
-      <dt>세금 봉투</dt><dd id="clear-coins">0 / 3</dd>
+      <dt>응원 봉투</dt><dd id="clear-coins">0 / 3</dd>
       <dt>최고 기록</dt><dd id="clear-best" class="best">-</dd>
     </dl>
     <p id="clear-stars" class="clear-stars" aria-label="별 평가"></p>
@@ -1226,7 +1224,7 @@ class Level {
     }
   }
 
-  // 단계마다 중간 깃발 1개와 세금 봉투 3개. 난수를 쓰지 않아 코스 배치는 그대로다
+  // 단계마다 중간 깃발 1개와 응원 봉투 3개. 난수를 쓰지 않아 코스 배치는 그대로다
   _buildExtras() {
     this.mids = [];
     this.envelopes = [];
@@ -2042,7 +2040,7 @@ return { Level, SECTIONS, NEST_HEIGHT, loadAssets };
 const { Level, SECTIONS, NEST_HEIGHT, loadAssets } = LevelMod;
 // ===== bird.js =====
 const BirdMod = (() => {
-// bird.js — 로우폴리 새(짭새) 모델과 애니메이션
+// bird.js — 로우폴리 새(독수리) 모델과 애니메이션
 // 구성: 몸통 · 머리 · 부리 · 날개 2개(어깨·팔꿈치 관절) · 꼬리
 // 새는 로컬 -Z 방향을 바라본다.
 
@@ -2161,7 +2159,7 @@ class Bird {
     }
   }
 
-  // 경찰 독수리 모델(eagle.glb, tools/eagle.py 로 가공). 뼈대가 있는 모델이라 기존 관절 각도를
+  // 독수리 모델(eagle.glb, tools/eagle.py 로 가공). 뼈대가 있는 모델이라 기존 관절 각도를
   // 날개·머리·꼬리 뼈에 옮겨 준다(_applyRig). 서 있는 자세로 만들어져 있어 날 때는 앞으로 눕힌다.
   async _loadModel() {
     const model = (await new GLTFLoader().loadAsync('eagle.glb')).scene;
@@ -2430,7 +2428,7 @@ return { Bird, Feathers };
 })();
 const { Bird, Feathers } = BirdMod;
 // ===== ui.js =====
-// 압류딱지처럼 비스듬히 찍힌 빨간 '연습모드' 도장 (600×300). 잉크가 군데군데 빠진 자국까지
+// 딱지처럼 비스듬히 찍힌 빨간 '연습모드' 도장 (600×300). 잉크가 군데군데 빠진 자국까지
 function practiceStamp(font) {
   const c = document.createElement('canvas');
   c.width = 600; c.height = 300;
@@ -2752,7 +2750,7 @@ class UI {
     const r = this.el.roast;
     const now = performance.now();
     if (sound && now - (this._laughAt ?? 0) > 3500) { this._laughAt = now; sound.laugh(); }
-    $('roast-text').textContent = text.replace(/^국세횡령왕: /, '');
+    $('roast-text').textContent = text.replace(/^심술왕: /, '');
     this.speak(text);
     this._placeRoast();
     r.classList.remove('on');
@@ -2849,7 +2847,7 @@ class UI {
       this._voice = ko.find((v) => /natural|neural|online|siri|premium|enhanced/i.test(v.name)) ?? ko.find((v) => /google/i.test(v.name)) ?? ko[0] ?? null;
       if (!this._voice) return;   // 한국어 음성이 없는 기기
     }
-    const u = new SpeechSynthesisUtterance(text.replace(/^국세횡령왕: /, '').replace(/ㅋ+/g, ' 크크크 ').replace(/[^\p{L}\p{N}\s?!.,]/gu, ' '));
+    const u = new SpeechSynthesisUtterance(text.replace(/^심술왕: /, '').replace(/ㅋ+/g, ' 크크크 ').replace(/[^\p{L}\p{N}\s?!.,]/gu, ' '));
     u.voice = this._voice; u.lang = this._voice.lang;
     u.pitch = 0.6; u.rate = 1.1; u.volume = this.sound?.volume ?? 0.7;
     ss.speak(u);
@@ -2884,7 +2882,7 @@ class UI {
     for (const b of document.querySelectorAll('.stage-pick .chip')) b.setAttribute('aria-pressed', String(b.dataset.stage === String(current)));
   }
 
-  // 체납 디버프 배지 (level 0 이면 숨김)
+  // 봉투 부족 디버프 배지 (level 0 이면 숨김)
   setDebuff(level, short) {
     const el = $('debuff');
     this._set('debuff', `${level}|${short}`, () => {
@@ -2931,7 +2929,7 @@ class UI {
     $('clear-coins').textContent = `${coins} / ${total}`;
     $('clear-stars').innerHTML = ['클리어', `봉투 ${total}개`, '추락 0번'].map((label, i) =>
       `<span class="${stars[i] ? 'on' : ''}">${stars[i] ? '★' : '☆'} ${label}</span>`).join('');
-    $('clear-title').textContent = run === 'hard' ? '하드코어 클리어! 국세횡령왕 타이틀 획득!' : stage < 3 ? `${stage + 1}단계 클리어!` : '국세횡령왕 타이틀 획득!';
+    $('clear-title').textContent = run === 'hard' ? '하드코어 클리어! 왕관 획득!' : stage < 3 ? `${stage + 1}단계 클리어!` : '꼭대기 둥지 도착! 왕관 획득!';
     $('btn-next').hidden = stage >= 3;
     const fmt = fmtTime;
     $('photo-card').hidden = true;
@@ -3076,7 +3074,7 @@ class Sound {
     for (let i = 0; i < 3; i++) this._noise(t + i * dur / 3, dur / 3, { type: 'highpass', f0: 4500, f1: 3200, gain: 0.14 });
   }
 
-  // 국세횡령왕 웃음: 낮게 깔리는 '크크크크'
+  // 심술왕 웃음: 낮게 깔리는 '크크크크'
   laugh() {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
@@ -3633,78 +3631,78 @@ const TUTORIAL_STEPS = [
     highlight: [],
   },
 ];
-// ── 놀림 멘트 (반말·독설). 짭새·경찰 소재. {m} = 잃은 높이, {n} = 남았던 높이/시도 횟수, {t} = 걸린 시간 ──
+// ── 놀림 멘트 (장난스러운 반말, 학교에서 써도 괜찮은 수준). {m} = 잃은 높이, {n} = 남았던 높이/시도 횟수, {t} = 걸린 시간 ──
 const TAUNT_DROP = 30;   // 착지했을 때 이만큼(m) 이상 잃었으면 놀린다
 // 착지·복귀했을 때 (크게 떨어진 뒤)
 const TAUNTS = [
-  '방금 {m}m 날려먹었다 ㅋㅋ', '중력 1승, 짭새 0승', '{m}m 무료 낙하 체험, 즐거웠냐?', '추락 현장 조사 결과… 범인은 너',
-  '날개는 장식이었구나', '현행범 체포! 혐의: 중력 무시', '닭도 이것보단 잘 날겠다', '{m}m 다시 올라가 ㅋㅋ 고생해라',
-  '방금 그건 일부러 그런 거지?', '경찰 독수리 체면 다 구겼다', '올라가는 건 오래, 떨어지는 건 순식간', '착지는 잘하네. 추락 전문이라 그런가',
-  '살아는 있네? 아쉽다', '네 플레이 보다가 국세횡령왕 잠듦', '이 정도면 중력이랑 사귀는 거지?', '다시 올라와 봐. 어차피 또 떨어지겠지만',
-  '바닥이 그렇게 좋냐?', '이번엔 몇 m 떨어졌게? {m}m ㅋㅋㅋ', '야 그래도 포기는 하지 마. 보는 맛이 있거든', '{m}m… 엘리베이터도 이렇게 빨리는 안 내려가',
-  '방금 거 리플레이로 백 번 보고 싶다', '네 손가락한테 사과해라', '하… 내가 다 민망하다', '세금으로 키운 독수리가 이 꼴이라니',
-  '와 진짜 개못하네 ㅋㅋㅋ', '다시 해. 이번엔 눈 뜨고', '이게 전설의 짭새? 전설은 무슨', '{m}m 손해. 이자까지 쳐서 갚아라',
+  '방금 {m}m 내려갔다 ㅋㅋ', '중력 1승, 독수리 0승', '{m}m 무료 낙하 체험, 즐거웠어?', '추락 원인 조사 결과… 조작 실수!',
+  '날개는 장식이었구나', '중력이랑 술래잡기 했어?', '닭도 이것보단 잘 날겠다', '{m}m 다시 올라가 ㅋㅋ 힘내라',
+  '방금 그건 일부러 그런 거지?', '독수리 체면 좀 구겼다', '올라가는 건 오래, 떨어지는 건 순식간', '착지는 잘하네. 연습 많이 했나 봐',
+  '괜찮아? 다친 데는 없지?', '네 플레이 보다가 심술왕 하품함', '이 정도면 중력이랑 친구 하는 거지?', '다시 올라와 봐. 이번엔 될지도?',
+  '바닥이 그렇게 좋아?', '이번엔 몇 m 떨어졌게? {m}m ㅋㅋㅋ', '그래도 포기는 하지 마. 보는 재미가 있거든', '{m}m… 엘리베이터보다 빠르다',
+  '방금 거 리플레이로 다시 보고 싶다', '손가락 좀 풀고 다시 가자', '하… 내가 다 아깝다', '독수리 체면이 있지!',
+  '아이고 아까워라 ㅋㅋ', '다시 해. 이번엔 집중해서', '이게 독수리의 실력? 에이 설마', '{m}m 손해. 다시 차근차근!',
 ];
 // 떨어지는 도중: 잃은 높이 18/45/90/150m 마다 한 번 (단계가 클수록 세게)
 const FALL_TIERS = [18, 45, 90, 150];
 const FALL_ROASTS = [
-  ['삐뽀삐뽀 추락 경보 발령!', '어어? 날개 압수당했냐?', '중력한테 현행범으로 잡혔네', '추락 신고 접수. 신고자: 너', '어디 가? 아래로?',
-   '방금 그거 날갯짓이었어? 경련인 줄', '떨어진다 떨어진다 ㅋㅋ', '야 위로 가라고 위로', '짭새 하강 개시~', '손 미끄러졌지? 아니면 원래 못하는 거?',
-   '이게 비행이면 벽돌도 난다', '날개 장식용이냐', '중력: 1승 추가요~', '무단이탈 감지. 방향: 아래', '어 어 어 어 ㅋㅋㅋ'],
-  ['{m}m째 낙하 중… 직무유기 수준', '서부경찰서에서 왜 쫓겨났는지 알겠다', '순찰 도는 척하지 마, 떨어지는 거잖아', '경찰 독수리 맞냐? 닭장 출신 아니고?',
-   '{m}m 공짜로 내려가는 중 ㅋㅋ', '지금 이거 보는 사람 다 웃고 있다', '날갯짓 할 줄 모르면 튜토리얼 다시 봐', '네 실력도 같이 추락 중',
-   '아직도 떨어지냐? 집중 좀 해', '와 이걸 못 버텨?', '경찰학교 낙제생 클라스', '{m}m 증발. 박수 👏', '중력이 너 체포했다', '야 이건 진짜 못하는 거다', '추락도 재능이네 ㅋㅋ'],
-  ['{m}m… 징계위원회 소집합니다', '계급장 떼고 떨어지는 중', '국세횡령왕이 배 잡고 웃는 중 ㅋㅋㅋ', '추락 신기록 수립! 상장은 없음', '{m}m 날려먹고 기분 어떠냐?',
-   '이 정도면 일부러 그러는 거지?', '네가 올라온 노력 = 0', '보는 내가 다 아깝다', '지금이라도 접어. 아니 접지 마, 더 보고 싶어', '이거 녹화해서 신입 교육용으로 쓴다',
-   '{m}m 자유낙하 무료 체험 당첨!', '방금 너 때문에 세금 낭비됨', '중력 상대로 0:{m} 완패', '아 ㅋㅋ 진짜 개못하네', '내려가는 속도만 국가대표급'],
-  ['{m}m 자유낙하. 파면입니다.', '올라온 시간 전부 증발 ㅋㅋㅋㅋ', '밑바닥 인생으로 리턴하시는 중', '중력의 끄나풀로 전직 축하', '{m}m… 이건 추락이 아니라 은퇴다',
-   '지금 화났지? ㅋㅋㅋ 화나면 지는 거야', '이 판 기록: 실패. 사유: 너', '이 정도면 낙하산 부대로 전과해', '국세횡령왕: 고마워, 덕분에 왕관 지킴',
-   '{m}m. 네 자존심도 같이 떨어짐', '야 그래도 끄지 마라 ㅋㅋ 다시 올라와 봐', '이 맛에 이 게임 하지 ㅋㅋㅋ', '눈물 닦고 처음부터~', '{m}m 떨어지는 동안 반성은 했냐?'],
+  ['삐뽀삐뽀 추락 경보 발령!', '어어? 날개 어디 뒀어?', '중력한테 딱 걸렸네', '추락 신고 접수. 신고자: 너', '어디 가? 아래로?',
+   '방금 그거 날갯짓이었어? 손 흔든 줄', '떨어진다 떨어진다 ㅋㅋ', '야 위로 가라고 위로', '독수리 하강 개시~', '손 미끄러졌지?',
+   '이게 비행이면 벽돌도 난다', '날개 장식용이야?', '중력: 1승 추가요~', '방향 확인! 위가 아니라 아래야', '어 어 어 어 ㅋㅋㅋ'],
+  ['{m}m째 낙하 중… 날갯짓 어디 갔어', '이러다 바닥까지 가겠다', '산책하는 척하지 마, 떨어지는 거잖아', '독수리 맞아? 병아리 아니고?',
+   '{m}m 공짜로 내려가는 중 ㅋㅋ', '지금 이거 보는 사람 다 웃고 있다', '날갯짓이 헷갈리면 튜토리얼 다시 봐', '기록도 같이 내려가는 중',
+   '아직도 떨어져? 집중 좀 해', '와 이걸 못 버텨?', '비행 학교 재수강 각', '{m}m 증발. 박수 👏', '중력이 너 꽉 잡았다', '이번엔 좀 아쉽다', '추락도 재능이네 ㅋㅋ'],
+  ['{m}m… 비행 학교 선생님 호출합니다', '날개 접고 떨어지는 중', '심술왕이 배 잡고 웃는 중 ㅋㅋㅋ', '추락 신기록 수립! 상장은 없음', '{m}m 내려가고 기분 어때?',
+   '이 정도면 일부러 그러는 거지?', '올라온 길이 아깝다', '보는 내가 다 아깝다', '지금 그만두면 아쉽잖아. 더 보여줘', '이거 녹화해서 비행 교본에 실을게',
+   '{m}m 자유낙하 체험 당첨!', '방금 너 때문에 심술왕 웃음 터짐', '중력 상대로 0:{m} 완패', '아 ㅋㅋ 이건 좀 아니다', '내려가는 속도만 국가대표급'],
+  ['{m}m 자유낙하. 처음부터 다시~', '올라온 시간 전부 증발 ㅋㅋㅋㅋ', '출발점으로 돌아가는 중', '중력이 오늘 너 좋아하나 봐', '{m}m… 이건 추락이 아니라 여행이다',
+   '지금 분하지? ㅋㅋㅋ 분하면 다시 올라와', '이 판 기록: 실패. 사유: 중력', '이 정도면 낙하산 들고 다녀', '심술왕: 고마워, 덕분에 왕관 지킴',
+   '{m}m. 자존심도 같이 떨어짐', '그래도 끄지 마라 ㅋㅋ 다시 올라와 봐', '이 맛에 이 게임 하지 ㅋㅋㅋ', '심호흡하고 처음부터~', '{m}m 떨어지는 동안 작전은 짰어?'],
 ];
 // 도착 코앞에서 떨어질 때
 const FALL_ROASTS_NEAR = [
-  '도착 {n}m 앞에서 떨어지는 거 실화?', '다 잡은 범인 놓치는 짭새 클라스', '거의 다 왔는데… 그게 네 한계야', '코앞에서 놓치기, 경찰 업무랑 똑같네',
-  '{n}m! {n}m 남았었다고!!', '손 뻗으면 닿는 거리였는데 ㅋㅋㅋ', '아까비~ 아니 그냥 못한 거야', '골대 앞 헛발질 장인', '여기서 떨어지는 게 더 어렵겠다',
-  '방금 그거 평생 생각날걸?', '국세횡령왕이 손 흔들어 주는 중 ㅂㅂ', '{n}m 차이로 인생 갈림', '눈앞에서 놓치니까 맛있지?', '아 진짜 아깝다… 고 할 줄 알았지? 고소하다',
+  '도착 {n}m 앞에서 떨어지는 거 실화?', '다 잡은 왕관 놓치는 독수리 클라스', '거의 다 왔는데… 아깝다!', '코앞에서 놓치기 장인',
+  '{n}m! {n}m 남았었다고!!', '손 뻗으면 닿는 거리였는데 ㅋㅋㅋ', '아까비~', '골대 앞 헛발질 장인', '여기서 떨어지는 게 더 어렵겠다',
+  '방금 그거 오래 생각날걸?', '심술왕이 손 흔들어 주는 중 ㅂㅂ', '{n}m 차이로 아쉽게 실패', '눈앞에서 놓치니까 아깝지?', '아 진짜 아깝다… 다음엔 될 거야',
 ];
 // 최고 속도 가까이 떨어질 때
 const FALL_ROASTS_FAST = [
-  '날개 펴! 펴라고!!', '활공! 활공!! 지금 아니면 끝이야!', '긴급 출동! 근데 방향이 아래야!', '살고 싶으면 날갯짓해 짭새야!!', 'Shift! Shift 눌러!! 아 늦었다',
-  '브레이크 없냐?!', '지금 시속 얼마냐 ㅋㅋㅋ', '추락 속도 단속 대상입니다!!', '팔 벌려! 팔!!', '아 이건 못 살린다 ㅋㅋ', '버둥버둥 ㅋㅋㅋ 소용없어', '비상! 비상!! 짭새 추락 중!!',
+  '날개 펴! 펴라고!!', '활공! 활공!! 지금 아니면 끝이야!', '긴급 출동! 근데 방향이 아래야!', '날갯짓해 독수리야!!', 'Shift! Shift 눌러!! 아 늦었다',
+  '브레이크 없어?!', '지금 시속 얼마야 ㅋㅋㅋ', '과속 주의! 과속 주의!!', '팔 벌려! 팔!!', '아 이건 못 살린다 ㅋㅋ', '버둥버둥 ㅋㅋㅋ 소용없어', '비상! 비상!! 독수리 추락 중!!',
 ];
 // 장애물에 부딪혀 휘청일 때
 const HIT_ROASTS = [
-  '벽이랑 하이파이브 ㅋㅋ', '앞을 보고 날아라 짭새야', '음주비행 단속 걸렸습니다', '부딪히는 게 취미냐?', '쿵! 방금 머리에서 소리 났다',
-  '장애물이 너 피해 줄 줄 알았지?', '눈 감고 나냐?', '헬멧 지급 시급', '그거 피하라고 있는 거야', '충돌 사고 접수. 가해자: 너', '독수리 시력 어디 갔냐',
-  '아야 ㅋㅋ 아팠겠다', '박치기 대회 나가라', '방금 거 보험 처리 안 돼', '와 정면으로 꽂네 ㅋㅋㅋ', '피할 생각은 1도 없었지?', '내비게이션 고장났냐',
+  '벽이랑 하이파이브 ㅋㅋ', '앞을 보고 날아라 독수리야', '앞을 잘 보고 날자!', '부딪히는 게 취미야?', '쿵! 소리 여기까지 들렸다',
+  '장애물이 너 피해 줄 줄 알았지?', '눈 감고 나는 거야?', '헬멧 지급 시급', '그거 피하라고 있는 거야', '충돌 사고 접수!', '독수리 시력 어디 갔어',
+  '아야 ㅋㅋ 아팠겠다', '박치기 대회 나가라', '방금 거 좀 아팠겠다', '와 정면으로 꽂네 ㅋㅋㅋ', '피할 생각은 1도 없었지?', '내비게이션 고장 났어?',
 ];
 // 발판에서 한참 가만히 있을 때
 const IDLE_ROASTS = [
-  '뭐 해? 명상해?', '잠복근무 중이냐?', '쉬는 건 좋은데 해 지겠다', '무서워서 못 뛰겠지? ㅋㅋ', '거기서 평생 살 거냐',
-  '근무 태만으로 신고 들어왔다', '타이머는 계속 가는 중~', '움직여. 국세횡령왕 기다리다 늙는다', '발판이랑 정들었냐', '용기 충전 중? 충전기 고장났나 봐',
+  '뭐 해? 명상해?', '숨바꼭질 중이야?', '쉬는 건 좋은데 해 지겠다', '무서워서 못 뛰겠지? ㅋㅋ', '거기서 평생 살 거야?',
+  '낮잠 자는 거 아니지?', '타이머는 계속 가는 중~', '움직여. 심술왕 기다리다 늙는다', '발판이랑 정들었어?', '용기 충전 중? 충전기 고장 났나 봐',
 ];
 // 체크포인트 버튼(R)을 눌렀을 때
 const BACK_ROASTS = [
-  '또 도망가냐?', '무르기 없다 했지', '포기 버튼 눌렀네 ㅋㅋ', '체크포인트 중독자', '현장 이탈 기록 남음', '다시 해도 결과는 같을걸?', '도망치는 짭새 ㅋㅋ', '그래, 다시 해봐. 기대는 안 해',
+  '또 다시 하기?', '무르기 없다 했지', '다시 하기 버튼 눌렀네 ㅋㅋ', '체크포인트 단골손님', '작전상 후퇴?', '다시 해도 결과는 같을걸?', '후퇴하는 독수리 ㅋㅋ', '그래, 다시 해봐. 기대할게',
 ];
 // 중간 깃발·다음 단계에 닿았을 때 (비꼬는 칭찬)
 const PRAISE_ROASTS = [
-  '운 좋았네', '여기까진 누구나 와', '깃발 꽂았다고 다 된 줄 알지?', '오 생각보다 오래 버티네', '여기서 떨어지면 개웃기겠다',
-  '이번 건 봐준다', '오 운빨 미쳤네', '여기서부턴 진짜 어렵다? 울지 마라', '한 칸 올라왔다고 우쭐하지 마', '실력인지 운인지 곧 알게 될 거야',
+  '운 좋았네', '여기까진 누구나 와', '깃발 꽂았다고 다 된 줄 알지?', '오 생각보다 오래 버티네', '여기서 떨어지면 진짜 아깝겠다',
+  '이번 건 인정', '오 운이 좋네', '여기서부턴 진짜 어렵다? 울지 마라', '한 칸 올라왔다고 우쭐하지 마', '실력인지 운인지 곧 알게 될 거야',
 ];
 // 클리어 기념사진 한 줄: 시도 횟수 + 한 단계당 걸린 시간
 const ROAST_TRIES = [
-  [1, ['첫판 클리어? 수상한데… 치트 수사 들어간다', '첫판에 깼다고? 녹화 증거 제출해', '첫판 클리어… 운이 실력을 이겼네']],
-  [3, ['{n}번 만에 클리어, 짭새치곤 봐줄 만하네', '{n}번째에 겨우. 뭐 나쁘진 않아', '{n}번 만에? 오 좀 하네… 라고 할 줄 알았지?']],
-  [10, ['{n}번째 시도… 순경 시험도 이렇게 봤냐?', '{n}트 만에 클리어. 끈기 하나는 인정', '{n}번이나? 손가락 몇 개 쓰냐']],
-  [30, ['{n}번 도전 끝에 겨우. 세금 낭비의 현장', '{n}트… 이 시간에 공부를 했으면', '{n}번 떨어지고 깼다. 자랑은 아니야']],
-  [Infinity, ['{n}번째… 이 정도면 여기가 네 직장이다', '{n}트. 정신력은 국가대표, 실력은 동네대표', '{n}번 해서 깼으면 그냥 오기로 깬 거야']],
+  [1, ['첫판 클리어? 수상한데… 혹시 천재?', '첫판에 깼다고? 다시 보여줘 봐', '첫판 클리어… 운이 실력을 이겼네']],
+  [3, ['{n}번 만에 클리어, 봐줄 만하네', '{n}번째에 겨우. 뭐 나쁘진 않아', '{n}번 만에? 오 좀 하네… 라고 할 줄 알았지?']],
+  [10, ['{n}번째 시도… 끈기 좋다', '{n}트 만에 클리어. 끈기 하나는 인정', '{n}번이나? 그래도 해냈다!']],
+  [30, ['{n}번 도전 끝에 겨우. 포기 안 한 건 칭찬해', '{n}트… 대단한 집념이다', '{n}번 떨어지고 깼다. 노력파 인정']],
+  [Infinity, ['{n}번째… 이 정도면 여기가 네 둥지다', '{n}트. 정신력은 국가대표', '{n}번 해서 깼으면 그냥 오기로 깬 거야']],
 ];
 const ROAST_TIME = [
-  [45, ['{t} 컷? 과속 단속 대상', '{t}? 스피드런 하냐? 재수 없어', '{t}… 빠르긴 한데 정 없다']],
-  [120, ['{t} 걸림. 출동 속도 평균은 하네', '{t}. 그냥저냥, 딱 너 같은 기록', '{t}. 칭찬하기엔 애매해']],
-  [300, ['{t}… 신고하고 짜장면 시켜도 먼저 옴', '{t}. 범인 도망가고도 남는 시간', '{t} 동안 뭐 했냐 진짜']],
-  [Infinity, ['{t} 걸림. 범인은 이미 해외로 튐', '{t}… 이 정도면 출동이 아니라 이사', '{t}. 그 시간에 드라마 한 편 봤다']],
+  [45, ['{t} 컷? 과속 주의!', '{t}? 스피드런 하냐? 부럽다', '{t}… 빠르긴 한데 너무 빠른데?']],
+  [120, ['{t} 걸림. 평균은 하네', '{t}. 그냥저냥 괜찮은 기록', '{t}. 칭찬하기엔 애매해']],
+  [300, ['{t}… 라면 끓여 먹고 와도 되겠다', '{t}. 꽤 오래 걸렸네', '{t} 동안 구경 잘했다']],
+  [Infinity, ['{t} 걸림. 심술왕 잠들 뻔', '{t}… 이 정도면 소풍이다', '{t}. 그 시간에 영화 한 편 봤다']],
 ];
 function photoRoast(tries, perStage, time) {
   const a = roastPick(ROAST_TRIES.find(([n]) => tries <= n)[1]).replace('{n}', tries);
@@ -3713,25 +3711,25 @@ function photoRoast(tries, perStage, time) {
 }
 // 상황 맞춤 놀림 (떨어지기 시작할 때 일반 멘트보다 먼저)
 const SAME_SPOT_ROASTS = [
-  '또 거기? 거기 너 집이냐?', '같은 자리 {n}연속 추락 ㅋㅋ 학습 능력 0', '{n}번째 같은 데서 떨어짐. 거기 함정 아니고 너 실력이야',
-  '여기 너 전용 추락 포인트로 등록해 줄까?', '같은 실수 {n}번. 경찰이 수법을 안 바꾸네', '데자뷔 아님. 또 떨어진 거 맞음',
+  '또 거기? 거기 너 집이야?', '같은 자리 {n}연속 추락 ㅋㅋ', '{n}번째 같은 데서 떨어짐. 거기 함정 아니야',
+  '여기 너 전용 추락 포인트로 등록해 줄까?', '같은 실수 {n}번. 작전을 바꿔 봐', '데자뷔 아님. 또 떨어진 거 맞음',
 ];
 const EARLY_FALL_ROASTS = ['출발 몇 초 컷 ㅋㅋㅋ', '시작하자마자? 몸 좀 풀고 와', '출발선에서 추락하는 독수리 처음 봄', '타이머 켜지자마자 떨어지네 ㅋㅋ'];
-const NO_STAMINA_ROASTS = ['체력 관리도 실력이다 ㅋ', '체력 0으로 날겠다고? 배짱은 인정', '쉬라고 했잖아. 말 안 듣더니 꼴좋다', '파란 경고 무시한 대가 ㅋㅋ'];
-const GREEDY_ROASTS = ['봉투에 눈 멀었지? 탐욕의 대가다', '세금 봉투 챙기다 인생 떨어짐', '돈 앞에서 무너지는 짭새 ㅋㅋ', '압수품 슬쩍하다 추락. 업보다'];
+const NO_STAMINA_ROASTS = ['체력 관리도 실력이다 ㅋ', '체력 0으로 날겠다고? 배짱은 인정', '쉬라고 했잖아~', '파란 경고 무시한 대가 ㅋㅋ'];
+const GREEDY_ROASTS = ['봉투에 눈이 팔렸지?', '봉투 챙기다 미끄러짐', '봉투 욕심은 금물 ㅋㅋ', '봉투만 보다가 추락. 앞도 보자'];
 const MANY_FALL_ROASTS = ['이번 판 벌써 {n}번째 추락', '추락 {n}회 돌파! 축하… 아니 위로', '{n}번 떨어졌는데 아직도 해? 근성 인정', '{n}번째. 이쯤 되면 떨어지는 게 목표지?'];
-const SLOW_ROASTS = ['벌써 최고 기록보다 느림 ㅋㅋ 포기해', '지금 너 과거의 너한테 지는 중', '최고 기록 넘었다. 시간만 ㅋㅋ'];
+const SLOW_ROASTS = ['벌써 최고 기록보다 느림 ㅋㅋ 서둘러', '지금 너 과거의 너한테 지는 중', '최고 기록 넘었다. 시간만 ㅋㅋ'];
 // 누적 통계 놀림 ({km} 총 추락 거리, {f} 총 추락, {h} 총 박치기, {e} 에베레스트 횟수, {r} 계급)
 const LIFE_ROASTS = [
-  '지금까지 총 {km}km 떨어졌다. 마라톤 뛰었냐?', '누적 추락 {f}번. 이 정도면 중력 홍보대사', '벽 박치기 누적 {h}번. 뇌는 괜찮냐?',
-  '누적 추락 거리 = 에베레스트 {e}번 굴러떨어진 거리', '총 {f}번 추락한 {r}님 또 떨어지십니다~', '네 인생 추락 통계 보면 국세청도 울겠다',
+  '지금까지 총 {km}km 떨어졌다. 마라톤 뛰었어?', '누적 추락 {f}번. 이 정도면 중력 홍보대사', '벽 박치기 누적 {h}번. 벽이 놀라겠다',
+  '누적 추락 거리 = 에베레스트 {e}번 굴러떨어진 거리', '총 {f}번 추락한 {r}님 또 떨어지십니다~', '네 추락 통계 보면 과학 선생님도 놀라겠다',
 ];
-// 방해 공작: 국세횡령왕이 화면 앞을 날아가며 깃털을 뿌릴 때
-const EGG_ROASTS = ['날계란 서비스 ㅋㅋ 단백질 보충해', '계란 맞은 짭새, 오늘 메뉴는 계란말이', '앞이 노랗지? 네 미래도 노래', '퍽! 명중 ㅋㅋㅋ 피하지도 못하네', '유정란이다, 감사히 받아'];
-const SPRAY_ROASTS = ['낙서 금지? 난 왕이라 괜찮아 ㅋ', '사실 적시 낙서입니다', '방금 거 오타 없음. 정확함', '스프레이 한 통 다 썼다. 너한텐 아깝지만'];
+// 방해 공작: 심술왕이 화면 앞을 날아가며 깃털을 뿌릴 때
+const EGG_ROASTS = ['날계란 서비스 ㅋㅋ 단백질 보충해', '계란 맞은 독수리, 오늘 메뉴는 계란말이', '앞이 노랗지? ㅋㅋ', '퍽! 명중 ㅋㅋㅋ 피하지도 못하네', '계란 선물이다, 감사히 받아'];
+const SPRAY_ROASTS = ['낙서 금지? 난 왕이라 괜찮아 ㅋ', '메롱 메롱~', '방금 거 오타 없음', '스프레이 한 통 다 썼다'];
 const SABOTAGE_ROASTS = [
-  '깃털 서비스 ㅋㅋ 앞이 잘 보이냐?', '지나가다 들렀다~ 계속 떨어져', '내 깃털 맛 어때?', '방해? 아니 응원이야 ㅋㅋ',
-  '어이 짭새, 아직도 거기야?', '세금 봉투 냄새 맡고 왔다', '눈 감고 날면 더 잘 날지도?', '내 왕관 보이지? 부럽지?',
+  '깃털 서비스 ㅋㅋ 앞이 잘 보여?', '지나가다 들렀다~ 계속 힘내', '내 깃털 맛 어때?', '방해? 아니 응원이야 ㅋㅋ',
+  '어이 독수리, 아직도 거기야?', '봉투 냄새 맡고 왔다', '눈 감고 날면 더 잘 날지도?', '내 왕관 보이지? 부럽지?',
   '비켜 비켜~ 왕 지나가신다', '깃털 털이 중이니 신경 쓰지 마 ㅋ', '어 미안 ㅋ 일부러 그런 거야', '떨어지라고 기도하면서 지나감',
 ];
 // 도발 편지: {y} 어제 추락, {y3} 어제+3, {t} 오늘 추락, {f} 누적 추락, {r} 계급, {km} 누적 거리, {h} 박치기, {c} 클리어, {w} 지갑 봉투, {gap} 며칠 만
@@ -3741,10 +3739,10 @@ const LETTERS = [
   { need: (d) => d.t > 0, text: '오늘만 벌써 {t}번 떨어짐. 하루 목표 달성 축하해' },
   { need: (d) => d.t > 0, text: '오늘 {t}번 떨어지고 또 왔네? 근성은 인정, 실력은 글쎄' },
   { need: (d) => d.f === 0, text: '아직 한 번도 안 떨어졌다고? 첫 추락 기대할게 ㅋ' },
-  { need: (d) => d.f >= 10, text: '계급 {r} 짭새님께. 내 왕관 잘 있다. 구경 오든가' },
-  { need: (d) => d.km >= 0.5, text: '총 {km}km 떨어진 거 알지? 지구가 너 싫어하나 봐' },
-  { need: (d) => d.h >= 5, text: '벽 박치기 {h}번. 벽들이 너 고소한대' },
-  { need: (d) => d.c > 0, text: '클리어 {c}번? 난 그 시간에 세금 {c}00억 챙겼다' },
+  { need: (d) => d.f >= 10, text: '{r}에게. 내 왕관 잘 있다. 구경 오든가' },
+  { need: (d) => d.km >= 0.5, text: '총 {km}km 떨어진 거 알지? 지구가 너를 너무 좋아하나 봐' },
+  { need: (d) => d.h >= 5, text: '벽 박치기 {h}번. 벽들이 깜짝 놀랐대' },
+  { need: (d) => d.c > 0, text: '클리어 {c}번? 흥, 그래도 내 둥지가 더 높아' },
   { need: (d) => d.w >= 5, text: '봉투 {w}개 모았네? 그거 원래 다 내 거였어' },
   { need: (d) => d.gap >= 2, text: '{gap}일 만에 왔네? 겁먹고 도망간 줄 알았지' },
   { need: (d) => d.gap === 1, text: '어제도 오고 오늘도 오고. 나 좋아하냐?' },
@@ -3752,38 +3750,38 @@ const LETTERS = [
   { need: () => true, text: '오늘의 운세: 추락 대길. 날개는 장식' },
   { need: () => true, text: '네가 올라오는 동안 난 낮잠 세 번 잤다' },
 ];
-const LETTER_SIGNS = ['— 꼭대기에서, 국세횡령왕 👑', '— 네 위에 있는 국세횡령왕 👑', '— 오늘도 너보다 높은 국세횡령왕 👑'];
+const LETTER_SIGNS = ['— 꼭대기에서, 심술왕 👑', '— 네 위에 있는 심술왕 👑', '— 오늘도 너보다 높은 심술왕 👑'];
 const LETTER_PS = ['', '', 'P.S. 오늘도 떨어져 줘', 'P.S. 내 왕관 반짝이는 거 봤냐', 'P.S. 답장은 사양할게 ㅋ'];
-const LETTER_OK = ['닥쳐', '두고 봐', '알았어…', '읽었음 (화남)', '이번엔 다르다'];
+const LETTER_OK = ['흥!', '두고 봐', '알았어…', '읽었음 (분함)', '이번엔 다르다'];
 const today = () => new Date().toLocaleDateString('sv');   // 2026-11-03
 
-// 하드코어 체납 디버프: 올라간 높이에 비해 봉투가 모자라면 단계별로 불리해진다
+// 하드코어 봉투 부족 디버프: 올라간 높이에 비해 봉투가 모자라면 단계별로 불리해진다
 const DEBUFFS = [
   null,
-  { name: '세금 체납', regen: 0.8, cost: 1.1, flap: 1, grav: 1, desc: '체력 회복 조금 느려짐 · 날갯짓 체력 조금 더 듦' },
-  { name: '압류 딱지', regen: 0.7, cost: 1.15, flap: 0.94, grav: 1, desc: '+ 날갯짓 힘 조금 약해짐' },
-  { name: '체포 영장', regen: 0.6, cost: 1.2, flap: 0.9, grav: 1.06, desc: '+ 몸이 조금 무거워짐(중력↑)' },
+  { name: '봉투 깜빡', regen: 0.8, cost: 1.1, flap: 1, grav: 1, desc: '체력 회복 조금 느려짐 · 날갯짓 체력 조금 더 듦' },
+  { name: '벌점 딱지', regen: 0.7, cost: 1.15, flap: 0.94, grav: 1, desc: '+ 날갯짓 힘 조금 약해짐' },
+  { name: '무거운 날개', regen: 0.6, cost: 1.2, flap: 0.9, grav: 1.06, desc: '+ 몸이 조금 무거워짐(중력↑)' },
 ];
 const DEBUFFS_NONE = { regen: 1, cost: 1, flap: 1, grav: 1 };
 const DEBUFF_ROASTS = [
-  ['봉투도 안 줍고 올라가? 체납이다 ㅋ', '세금 안 내고 튀냐? 체납 딱지 붙였다'],
-  ['압류 딱지 추가. 날개 힘도 압류다 ㅋㅋ', '봉투 더 빼먹으면 날개째 압류한다'],
-  ['체포 영장 발부! 무거운 죄책감 맛 좀 봐라', '체납 3단계. 이제 중력이 너를 체포한다'],
+  ['봉투도 안 줍고 올라가? 디버프다 ㅋ', '봉투 그냥 지나치면 섭섭하지~'],
+  ['벌점 딱지 추가. 날개 힘도 줄었다 ㅋㅋ', '봉투 더 빼먹으면 날개가 더 무거워진다'],
+  ['날개가 무거워졌다! 봉투 좀 챙겨', '디버프 3단계. 이제 중력이 더 세진다'],
 ];
 
 // 누적 추락 횟수 → 계급 (많이 떨어질수록 '승진')
-const RANKS = [[0, '순경'], [10, '경장'], [30, '경사'], [60, '경위'], [100, '경감'], [200, '경정'], [400, '총경'], [700, '경무관'], [1000, '파면 위기'], [2000, '중력의 노예']];
+const RANKS = [[0, '새내기'], [10, '아기새'], [30, '꼬마 독수리'], [60, '견습 독수리'], [100, '중급 독수리'], [200, '숙련 독수리'], [400, '베테랑 독수리'], [700, '추락 장인'], [1000, '추락 명인'], [2000, '중력의 단짝']];
 const rankOf = (falls) => RANKS.filter(([n]) => falls >= n).pop();
 const LIFE_KEY = 'jjapsae-life';   // { falls, fallM, hits, envelopes, spent, clears }
 const COS_KEY = 'jjapsae-cos';     // { owned: [], on: [] }
 // 꾸미기: unlock 은 클리어 보상, price 는 봉투로 사기. skin 은 하나만, item 은 여러 개 착용
 const COSMETICS = [
-  { id: 'crown', name: '국세횡령왕 왕관', type: 'item', unlock: '4단계 클리어' },
-  { id: 'gold', name: '황금 짭새', type: 'skin', unlock: '하드코어 클리어' },
-  { id: 'shades', name: '잠복 선글라스', type: 'item', price: 10 },
+  { id: 'crown', name: '심술왕의 왕관', type: 'item', unlock: '4단계 클리어' },
+  { id: 'gold', name: '황금 독수리', type: 'skin', unlock: '하드코어 클리어' },
+  { id: 'shades', name: '멋쟁이 선글라스', type: 'item', price: 10 },
   { id: 'siren', name: '머리 위 경광등', type: 'item', price: 25 },
-  { id: 'chain', name: '압수한 금목걸이', type: 'item', price: 40 },
-  { id: 'dark', name: '흑화 짭새', type: 'skin', price: 60 },
+  { id: 'chain', name: '반짝이 금목걸이', type: 'item', price: 40 },
+  { id: 'dark', name: '흑화 독수리', type: 'skin', price: 60 },
 ];
 
 // 같은 멘트가 연달아 안 나오게: 목록마다 섞어 두고 하나씩 꺼낸다 (다 쓰면 다시 섞음)
@@ -3799,10 +3797,10 @@ function roastPick(pool) {
 }
 // 엔딩 자막 (클리어 뒤 시각 until 초까지)
 const ENDING = [
-  { until: 1.6, text: '국세횡령왕: 내… 내 왕관이!!' },
-  { until: 3.4, text: '왕관은 이제 전설의 짭새의 것.' },
-  { until: 5.4, text: '밑바닥에서 꼭대기까지. 오늘부터 국세횡령왕은 짭새다!' },
-  { until: 7.6, text: '…근데 압수한 세금은 언제 돌려줄 거야?' },
+  { until: 1.6, text: '심술왕: 내… 내 왕관이!!' },
+  { until: 3.4, text: '왕관은 이제 독수리의 것.' },
+  { until: 5.4, text: '밑바닥에서 꼭대기까지. 오늘부터 꼭대기 둥지의 주인은 독수리!' },
+  { until: 7.6, text: '심술왕: …다음엔 내가 이긴다! 흥!' },
 ];
 
 function loadJSON(key, fallback) {
@@ -4062,7 +4060,7 @@ class Game {
       onTutorialGo: () => this.endTutorial(false),
     });
     this.ui.setTouchMode(IS_TOUCH);
-    this.ui.sound = this.sound;   // 놀림 말풍선이 뜰 때 국세횡령왕 웃음
+    this.ui.sound = this.sound;   // 놀림 말풍선이 뜰 때 심술왕 웃음
     this.kb.bindTouch({
       steer: document.getElementById('t-steer'), act: document.getElementById('t-act'),
       knob: document.getElementById('t-knob'), pad: document.getElementById('t-pad'),
@@ -4401,7 +4399,7 @@ class Game {
     if (st < 3) this.ui.roast(roastPick(PRAISE_ROASTS));
     this.sound.checkpoint();
     this.feathers.emit(this.p.pos, 20, 0xf4c542, { speed: 5, up: 3, size: 0.22 });
-    if (st === 3) setTimeout(() => this.state === 'playing' && this.ui.roast('국세횡령왕: 여기까지 올라올 수 있을까? 크크크'), 2600);
+    if (st === 3) setTimeout(() => this.state === 'playing' && this.ui.roast('심술왕: 여기까지 올라올 수 있을까? 크크크'), 2600);
   }
 
   // 일시정지 → 스테이지 선택 화면(메인 메뉴). 하던 판은 버린다
@@ -4470,7 +4468,7 @@ class Game {
     this.clock.getDelta();
     this.input.consumeFlaps();
     if (this.settings.tutorial && st === 0) this.beginTutorial();
-    if (st === 3) setTimeout(() => this.state === 'playing' && this.ui.roast('국세횡령왕: 여기까지 올라올 수 있을까? 크크크'), 2600);
+    if (st === 3) setTimeout(() => this.state === 'playing' && this.ui.roast('심술왕: 여기까지 올라올 수 있을까? 크크크'), 2600);
   }
 
   // ── 튜토리얼 ──
@@ -4549,14 +4547,14 @@ class Game {
     this.ui.toast(skipped ? '튜토리얼을 건너뛰었어요' : '출발! 기록 측정을 시작해요', 'gold');
   }
 
-  // ── 시작 컷신 (약 7초): 꼭대기 둥지의 국세횡령왕 → 맨 아래 짭새 ──
+  // ── 시작 컷신 (약 7초): 꼭대기 둥지의 심술왕 → 맨 아래 독수리 ──
   _intro(dt) {
     const t = (this.introT += dt);
     this.ctrl.tilt = 0; this.ctrl.glide = false;
     this.levelTime += dt;
     this.level.update(this.levelTime, dt);
     this.acc += dt;
-    while (this.acc >= STEP) { this.step(STEP); this.acc -= STEP; }   // 짭새가 출발 발판에 내려앉게
+    while (this.acc >= STEP) { this.step(STEP); this.acc -= STEP; }   // 독수리가 출발 발판에 내려앉게
     const n = this.level.nest.position, s = this.p.pos, cam = this.camera.position;
     if (t < 3.6) {
       if (this.introShot !== 1) { this.introShot = 1; this.level.lo = 3; this.level.showStage(3); }
@@ -4564,16 +4562,16 @@ class Game {
       const a = 0.6 + t * 0.35;
       cam.set(n.x + Math.cos(a) * 11, n.y + 4 + t * 0.4, n.z + Math.sin(a) * 11);
       _look.set(n.x + 2.4, n.y + 1.6, n.z);
-      this.ui.setIntroCaption(t < 1.8 ? '꼭대기 둥지, 압수된 세금을 깔고 앉은 국세횡령왕…' : '"짭새 따위가 여기까지 올라올 수 있을까? 크크크"');
+      this.ui.setIntroCaption(t < 1.8 ? '꼭대기 둥지, 왕관을 차지한 심술왕…' : '"꼬마 독수리가 여기까지 올라올 수 있을까? 크크크"');
     } else {
       if (this.introShot !== 2) { this.introShot = 2; this.level.lo = 0; this.level.showStage(this.stage); this._resetRival(); }
-      // 하늘 높이에서 짭새 등 뒤로 내려앉는다
+      // 하늘 높이에서 독수리 등 뒤로 내려앉는다
       const k = clamp((t - 3.6) / 2.6, 0, 1), e = 1 - (1 - k) ** 3;
       _off.set(0, CONFIG.CAM_HEIGHT, CONFIG.CAM_DISTANCE).applyAxisAngle(UP, this.p.yaw);
       _desired.copy(s).add(_off);
       cam.set(s.x + 30 * (1 - e), s.y + 70 * (1 - e), s.z + 30 * (1 - e)).lerp(_desired, e);
       _look.copy(s); _look.y += 1;
-      this.ui.setIntroCaption(t < 5.4 ? '그리고 맨 밑바닥, 쫓겨난 전설의 짭새.' : '타이틀을 되찾는 방법은 단 하나 — 꼭대기로!');
+      this.ui.setIntroCaption(t < 5.4 ? '그리고 맨 밑바닥, 폭풍에 둥지를 잃은 독수리.' : '둥지를 되찾는 방법은 단 하나 — 꼭대기로!');
     }
     this.camLook.copy(_look);
     this.camera.lookAt(_look);
@@ -4649,9 +4647,9 @@ class Game {
     // 단계별 최고 기록: 시간이 빠를수록
     const rec = { time: this.stats.time, falls: this.stats.falls };
     const isNew = !this.practice && (!this.best || rec.time < this.best.time);
-    if (!this.practice) window.hubSubmit?.('jj-' + key, rec.time);   // 허브 랭킹
     if (isNew) { this.best = rec; saveJSON(`${BEST_KEY}-${key}`, rec); }
     // 별 평가: 클리어 / 봉투 3개 / 추락 0번. 연습 모드면 저장 안 함
+    if (!this.practice) window.hubSubmit?.('jj-' + key, rec.time);   // 허브 랭킹
     const stars = [true, this.stats.coins >= (this.run ? 12 : 3), this.stats.falls === 0];
     const starCount = stars.filter(Boolean).length;
     if (!this.practice && starCount > loadJSON(`${STARS_KEY}-${key}`, 0)) saveJSON(`${STARS_KEY}-${key}`, starCount);
@@ -4659,7 +4657,7 @@ class Game {
     this.life.clears++;
     this._saveLife();
     this.runEnv = 0;   // 끝난 판의 봉투는 확정 (뒤에서 몰수되지 않게)
-    // 엔딩 이후 보상: 4단계 클리어 → 왕관, 하드코어 클리어(연습 모드 아님) → 황금 짭새
+    // 엔딩 이후 보상: 4단계 클리어 → 왕관, 하드코어 클리어(연습 모드 아님) → 황금 독수리
     this.rewards = [st === 3 && this._unlock('crown'), this.run === 'hard' && !this.practice && this._unlock('gold')].filter(Boolean);
     const args = [this.stats, this.best, isNew, this.tries, this.practice, st, stars, this.run];
     this.ending = st === 3 ? args : null;
@@ -4692,7 +4690,7 @@ class Game {
     this.camLook.copy(p.pos);
   }
 
-  // ── 국세횡령왕: 4단계 둥지에서 왕관을 쓰고 기다리는 라이벌 독수리 ──
+  // ── 심술왕: 4단계 둥지에서 왕관을 쓰고 기다리는 라이벌 독수리 ──
   async _loadRival() {
     const model = (await new GLTFLoader().loadAsync('eagle.glb')).scene;
     model.traverse((m) => {
@@ -4715,7 +4713,7 @@ class Game {
     this.rival = { g, crown, home: g.position.clone() };
     this._resetRival();
     this.level.showStage(this.stage);
-    // 방해 공작용 국세횡령왕: 플레이어와 같은 새(날갯짓·몸 기울이기 애니메이션), 붉은 톤 + 왕관
+    // 방해 공작용 심술왕: 플레이어와 같은 새(날갯짓·몸 기울이기 애니메이션), 붉은 톤 + 왕관
     const fb = new Bird();
     fb.setLook({ skin: 'rival', items: ['crown'] });
     fb.root.visible = false;
@@ -4723,7 +4721,7 @@ class Game {
     this.flyer = fb;
   }
 
-  // ── 방해 공작: 전체 코스·하드코어에서 가끔 국세횡령왕이 카메라 앞을 가로지르며 깃털을 뿌린다 (조작·물리엔 영향 없음) ──
+  // ── 방해 공작: 전체 코스·하드코어에서 가끔 심술왕이 카메라 앞을 가로지르며 깃털을 뿌린다 (조작·물리엔 영향 없음) ──
   // 경로: 카메라 뒤쪽 위에서 날개 접고 급강하 → 카메라 바로 앞에서 정면으로 1.4초 퍼덕이며 시야를 가리고 깃털을 뿌림 → 선회하며 올라가 사라진다
   _sabotage(dt) {
     const s = this.sab, f = this.flyer;
@@ -4782,8 +4780,8 @@ class Game {
             this.feathers.emit(_b.copy(c.position).addScaledVector(_fwd, 1.8), 40, 0x5a3430, { speed: 3, up: 0.8, size: 0.2, life: 2.8 });
             this.ui.roast(roastPick(SABOTAGE_ROASTS));
           }
-          if (s.kind === 'spray') {   // 스프레이 낙서: 화면에 '짭새 바보'
-            this.ui.spray('짭새 바보');
+          if (s.kind === 'spray') {   // 스프레이 낙서: 화면에 '독수리 메롱'
+            this.ui.spray('독수리 메롱');
             this.sound.spray(1);
             this.ui.roast(roastPick(SPRAY_ROASTS));
           }
@@ -4809,11 +4807,11 @@ class Game {
     }
     if (lv > (this.debuffLv ?? 0)) {
       const d = DEBUFFS[lv];
-      this.ui.toast(`체납 디버프 Lv${lv} '${d.name}': ${d.desc}`, 'warn');
+      this.ui.toast(`봉투 부족 디버프 Lv${lv} '${d.name}': ${d.desc}`, 'warn');
       this.ui.roast(roastPick(DEBUFF_ROASTS[lv - 1]));
       this.ui.bumpDebuff();
     } else if (lv < (this.debuffLv ?? 0)) {
-      this.ui.toast(lv ? `체납 일부 납부! 디버프 Lv${lv}로 내려감` : '체납 완납! 디버프 풀림', 'gold');
+      this.ui.toast(lv ? `봉투 보충! 디버프 Lv${lv}로 내려감` : '봉투 충분! 디버프 풀림', 'gold');
     }
     this.debuffLv = lv;
     this.debuff = DEBUFFS[lv] ?? DEBUFFS_NONE;
@@ -4843,7 +4841,7 @@ class Game {
     s.phase = 'out'; s.t = 0; s.yaw = undefined;
   }
 
-  // ── 도발 편지: 누적·오늘·어제 기록으로 국세횡령왕이 한마디 ──
+  // ── 도발 편지: 누적·오늘·어제 기록으로 심술왕이 한마디 ──
   _letter() {
     const L = this.life, d = {
       y: L.prev?.falls ?? 0, t: L.day?.date === today() ? L.day.falls : 0, f: L.falls, r: rankOf(L.falls)[1],
@@ -4883,7 +4881,7 @@ class Game {
       r.g.rotation.z = -f * 1.5;
       r.g.scale.setScalar(Math.max(0.01, 1 - f / 3));
     }
-    if (prev < 1.6 && t >= 1.6) this.ui.toast('국세횡령왕의 타이틀을 빼앗았다!', 'gold');
+    if (prev < 1.6 && t >= 1.6) this.ui.toast('심술왕의 왕관을 되찾았다!', 'gold');
   }
 
   // ── 날갯짓 1회: 위 + 앞으로 힘 ──
@@ -5127,7 +5125,7 @@ class Game {
         this.feathers.emit(p.pos, 20, 0xf4c542, { speed: 5, up: 3, size: 0.22 });
       }
     }
-    // 세금 봉투
+    // 응원 봉투
     for (const e of this.level.envelopes) {
       if (!this.live(e.sec) || e.got || p.pos.distanceTo(e.obj.position) > 2) continue;
       e.got = true;
@@ -5136,7 +5134,7 @@ class Game {
       for (const c of e.obj.children) c.visible = false;
       this.stats.coins++;
       this.ui.setCoins(this.stats.coins, this.run ? 12 : 3);
-      this.ui.toast(`압수된 세금 봉투 ${this.stats.coins} / ${this.run ? 12 : 3}${this.practice ? ' (연습 모드: 지갑엔 안 들어감)' : ''}`, 'gold');
+      this.ui.toast(`응원 봉투 ${this.stats.coins} / ${this.run ? 12 : 3}${this.practice ? ' (연습 모드: 지갑엔 안 들어감)' : ''}`, 'gold');
       this.sound.coin();
       this.feathers.emit(e.obj.position, 16, 0xf1e6cc, { speed: 5, up: 2, size: 0.24 });
     }
@@ -5236,7 +5234,7 @@ class Game {
     this.levelTime += dt;
     this.level.update(this.levelTime, dt);
     if (this.state === 'clear') {
-      if (this.ending) this.orbitCamera(this.p.pos, 6, 2.6, 0.8, dt);   // 엔딩: 왕관 쓴 짭새를 가까이
+      if (this.ending) this.orbitCamera(this.p.pos, 6, 2.6, 0.8, dt);   // 엔딩: 왕관 쓴 독수리를 가까이
       else this.orbitCamera(this.goal, 13, 5, 1, dt);
     } else {
       this.acc += dt;
@@ -5404,12 +5402,12 @@ class Game {
     x.fillText(`타이머 ${fmtTime(this.stats.time)}  ·  ${this.tries}번째 시도  ·  추락 ${this.stats.falls}번  ·  봉투 ${this.stats.coins}/${this.run ? 12 : 3}  ·  고도 ${Math.round(this.p.pos.y)}m`, 48, H - 62);
     const now = new Date();
     x.font = `26px ${font}`; x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.9)';
-    x.fillText(`짭새의 모험 · ${now.toLocaleDateString('ko-KR')}`, W - 40, 52);
+    x.fillText(`독수리의 모험 · ${now.toLocaleDateString('ko-KR')}`, W - 40, 52);
     if (this.practice) x.drawImage(practiceStamp(font), W / 2 - 300, H / 2 - 230);   // 연습 판 사진은 기록이 아님을 분명히
     const two = (n) => String(n).padStart(2, '0');   // 파일 이름용 현지 시각 20261031-0915
     const stamp = `${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}`;
     const url = c.toDataURL('image/jpeg', 0.7);
-    this.photo = { canvas: c, url, name: `짭새의모험_${title.split(' ·')[0].replace(/[ !]/g, '')}_${stamp}.png` };
+    this.photo = { canvas: c, url, name: `독수리의모험_${title.split(' ·')[0].replace(/[ !]/g, '')}_${stamp}.png` };
     this.ui.showPhoto(url, this.state === 'clear' && !this.ending);
   }
 

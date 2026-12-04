@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>게임 허브</title>
-<meta name="description" content="짭새의 모험, 돼지 강화하기, FLICK. 한 계정으로 기록을 모으는 작은 오락실.">
+<meta name="description" content="독수리의 모험, 돼지 강화하기, FLICK. 한 계정으로 기록을 모으는 작은 오락실.">
 <meta name="theme-color" content="#efebe3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -271,7 +271,7 @@ main{padding:20px max(18px,var(--safe-r)) calc(96px + var(--safe-b)) max(18px,va
 <div class="gate" id="gate" hidden>
   <div class="reel" aria-hidden="true">
     <div class="ticker" id="ticker" hidden></div>
-    <figure><img src="/assets/jj.webp" alt=""><figcaption><b>짭새의 모험</b><span>꼭대기까지 날아올라라</span></figcaption></figure>
+    <figure><img src="/assets/jj.webp" alt=""><figcaption><b>독수리의 모험</b><span>꼭대기까지 날아올라라</span></figcaption></figure>
     <figure><img src="/assets/pig.webp" alt="" style="object-position:18% 50%"><figcaption><b>돼지 강화하기</b><span>며칠까지 버틸 수 있을까</span></figcaption></figure>
     <figure><img src="/assets/flick-tall.webp" alt=""><figcaption><b>FLICK</b><span>병뚜껑 하나로 우주까지</span></figcaption></figure>
   </div>
@@ -366,8 +366,8 @@ const dist = (v) => { const u = v / 10; if (u < 1500) { const cm = u * 5; return
   const km = (u - 1500) * 10 + 0.075; return km < 1 ? (km * 1000).toFixed(2) + ' m' : Math.round(km).toLocaleString('en-US') + ' km'; };
 
 const GAMES = [
-  { key: 'jj', name: '짭새의 모험', href: '/jjapbird/', img: '/assets/jj.webp', color: 'var(--jj)', genre: '3D 비행 · 타임어택',
-    line: '서부경찰서에서 쫓겨난 전설의 짭새. 꼭대기까지 날아올라 국세횡령왕 자리를 되찾아라.',
+  { key: 'jj', name: '독수리의 모험', href: '/jjapbird/', img: '/assets/jj.webp', color: 'var(--jj)', genre: '3D 비행 · 타임어택',
+    line: '폭풍에 둥지를 잃은 독수리. 꼭대기까지 날아올라 심술왕에게서 왕관을 되찾아라.',
     fmt: time, unit: '클리어 시간이 빠른 순',
     boards: [['jj-full', '전체 코스'], ['jj-0', '도시 폐허'], ['jj-1', '공사장'], ['jj-2', '공중 정원'], ['jj-3', '성층권'], ['jj-hard', '하드코어']] },
   { key: 'pig', name: '돼지 강화하기', href: '/pig/', img: '/assets/pig.webp', pos: '18% 50%', color: 'var(--pig)', genre: '강화 · 생존',
