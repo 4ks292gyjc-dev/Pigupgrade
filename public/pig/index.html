@@ -272,7 +272,16 @@ const ITEMS = {
 };
 
 // ===== Save safety: every progress key is mirrored into IndexedDB (a second store that survives some localStorage wipes) and can be exported as a code =====
-const SAVE_KEYS = ["pigforge", "pigforge-unlocks", "pigforge-ach", "pigforge-dex", "pigforge-breeds", "pigforge-mute", "pigforge-best"];
+const SAVE_KEYS = ["pigforge", "pigforge-unlocks", "pigforge-ach", "pigforge-dex", "pigforge-breeds", "pigforge-mute", "pigforge-best", "pigforge-bestpig"];
+// Hub leaderboard: the most valuable pig ever held. Sent at most once per 1.5 s and once on load (covers a best set before logging in)
+let bestPig = 0, bestPigT = 0; try { bestPig = +localStorage.getItem("pigforge-bestpig") || 0; } catch {}
+if (bestPig >= 1) window.hubSubmit?.("pigv", bestPig);
+function trackBestPig() {
+  const top = Math.max(0, ...allPigs().map(V));
+  if (!(top > bestPig) || !Number.isFinite(top)) return;
+  bestPig = top; try { localStorage.setItem("pigforge-bestpig", top); } catch {}
+  clearTimeout(bestPigT); bestPigT = setTimeout(() => window.hubSubmit?.("pigv", bestPig), 1500);
+}
 let storeReady = false, mirrorT = 0, noFlush = false; // noFlush: set right before a reload that brings in a different save, so the old state is not written back over it
 const idbOpen = () => new Promise((ok, no) => { try { const r = indexedDB.open("pigforge", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
 const snapshotSave = () => { const o = {}; for (const k of SAVE_KEYS) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch {} } return o; };
@@ -634,7 +643,6 @@ function ringBell() {
   }
   if (day === CONTRACT) achieve("clear");
   S.day++; const born = morning();
-  window.hubSubmit?.("pig", S.day);
   if (S.day > bestDay) { bestDay = S.day; try { localStorage.setItem("pigforge-best", bestDay); } catch {} }
   banner(paid ? "공물 완납" : "공물 부족", paid ? `골드 +${G(total)} · Day ${S.day}` : pardoned ? `용의 사면장이 목숨을 구했다 · 분노 ${S.anger}/${lives()}` : `${G(q - total)} 모자라요 · 분노 ${S.anger}/${lives()} · 골드 +${G(total)}`, paid ? "s" : "b");
   ui();
@@ -1572,6 +1580,7 @@ function pigLine(p, btn = "") { return `<div class="item"><div><b>+${p.lvl} ${pi
 let confirmBell = false;
 function ui() {
   sync();
+  trackBestPig();
   const q = need(), tsum = S.tribute.reduce((a, p) => a + V(p), 0) + (S.scrap || 0), s = STATIONS[st].id;
   $("day").textContent = S.day; $("quota").textContent = G(q); $("tsum").textContent = G(tsum); $("tsum").style.color = tsum >= q ? "var(--ok)" : "";
   $("mute").textContent = sfx.muted ? "소리 끔" : "소리 켬"; $("mute").setAttribute("aria-pressed", String(!sfx.muted));

@@ -13,11 +13,13 @@ const redis = async (...cmd) => {
   return j.result;
 };
 
-// 게임판: 이름 → 정렬 방향. jj-* = 클리어 시간(초, 낮을수록), pig = 최고 Day(높을수록)
+// 게임판: 이름 → 정렬 방향. jj-* = 클리어 시간(초, 낮을수록), pig = 최고 Day(예전 기록판, 높을수록)
+// pigv = 가장 비싸게 키운 돼지의 가치(G, 정수, 높을수록. 10^52까지 감)
 // flick = 가장 멀리 날린 거리(코스 0.1칸 단위 정수, 높을수록)
-const BOARDS = { 'jj-0': 'LT', 'jj-1': 'LT', 'jj-2': 'LT', 'jj-3': 'LT', 'jj-full': 'LT', 'jj-hard': 'LT', pig: 'GT', flick: 'GT' };
+const BOARDS = { 'jj-0': 'LT', 'jj-1': 'LT', 'jj-2': 'LT', 'jj-3': 'LT', 'jj-full': 'LT', 'jj-hard': 'LT', pig: 'GT', pigv: 'GT', flick: 'GT' };
 // shortcut: 점수는 클라이언트가 보내는 값을 믿고 범위만 검사한다; 부정행위가 문제되면 서버 검증 추가
-const VALID = { LT: (v) => v >= 20 && v <= 36000, GT: (v, b) => Number.isInteger(v) && v >= 1 && v <= (b === 'flick' ? 1e8 : 500) };
+const MAX = { flick: 1e8, pigv: 1e60, pig: 500 };
+const VALID = { LT: (v) => v >= 20 && v <= 36000, GT: (v, b) => Number.isInteger(v) && v >= 1 && v <= MAX[b] };
 
 const sign = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
 const makeToken = (id) => { const p = `${id}.${Date.now() + 30 * 864e5}`; return `${p}.${sign(p)}`; };

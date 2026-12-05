@@ -1,6 +1,6 @@
 # 게임 허브 (Netlify)
 
-- `public/` 정적 사이트: 허브(`/`), 짭새의 모험(`/jjapbird/`), 돼지 강화하기(`/pig/`)
+- `public/` 정적 사이트: 허브(`/`), 독수리의 모험(`/jjapbird/`), 돼지 강화하기(`/pig/`, 기록판은 가장 비싸게 키운 돼지의 가치), FLICK(`/flick/`)
 - `api/index.js` 가입·로그인(아이디+숫자 4자리)·점수·랭킹. `netlify/functions/api.mjs`가 이걸 `/api`에 연결
 
 ## 배포

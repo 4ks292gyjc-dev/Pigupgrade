@@ -272,7 +272,7 @@ main{padding:20px max(18px,var(--safe-r)) calc(96px + var(--safe-b)) max(18px,va
   <div class="reel" aria-hidden="true">
     <div class="ticker" id="ticker" hidden></div>
     <figure><img src="/assets/jj.webp" alt=""><figcaption><b>독수리의 모험</b><span>꼭대기까지 날아올라라</span></figcaption></figure>
-    <figure><img src="/assets/pig.webp" alt="" style="object-position:18% 50%"><figcaption><b>돼지 강화하기</b><span>며칠까지 버틸 수 있을까</span></figcaption></figure>
+    <figure><img src="/assets/pig.webp" alt="" style="object-position:18% 50%"><figcaption><b>돼지 강화하기</b><span>얼마나 비싼 돼지를 만들까</span></figcaption></figure>
     <figure><img src="/assets/flick-tall.webp" alt=""><figcaption><b>FLICK</b><span>병뚜껑 하나로 우주까지</span></figcaption></figure>
   </div>
   <div class="entry">
@@ -361,7 +361,7 @@ const wide = () => matchMedia('(min-width:700px)').matches;
 
 // 기록 표시: 게임 안과 같은 단위로
 const time = (s) => Math.floor(s / 60) + ':' + (s % 60).toFixed(2).padStart(5, '0');
-const day = (s) => 'Day ' + s;
+const gold = (n) => { if (n < 1e15) return Math.round(n).toLocaleString('ko-KR') + 'G'; const e = Math.floor(Math.log10(n)); return (n / 10 ** e).toFixed(2) + 'e' + e + 'G'; }; // 게임 안 G()와 같은 표기
 const dist = (v) => { const u = v / 10; if (u < 1500) { const cm = u * 5; return cm < 100 ? cm.toFixed(1) + ' cm' : (cm / 100).toFixed(2) + ' m'; }
   const km = (u - 1500) * 10 + 0.075; return km < 1 ? (km * 1000).toFixed(2) + ' m' : Math.round(km).toLocaleString('en-US') + ' km'; };
 
@@ -372,7 +372,7 @@ const GAMES = [
     boards: [['jj-full', '전체 코스'], ['jj-0', '도시 폐허'], ['jj-1', '공사장'], ['jj-2', '공중 정원'], ['jj-3', '성층권'], ['jj-hard', '하드코어']] },
   { key: 'pig', name: '돼지 강화하기', href: '/pig/', img: '/assets/pig.webp', pos: '18% 50%', color: 'var(--pig)', genre: '강화 · 생존',
     line: '망치로 두드려 돼지를 강화하고, 매일 공물을 채워 하루를 넘긴다.',
-    fmt: day, unit: '오래 버틴 날이 많은 순', boards: [['pig', '최고 Day']] },
+    fmt: gold, unit: '가장 비싸게 키운 돼지 순', boards: [['pigv', '최고 몸값']] },
   { key: 'flick', name: 'FLICK', href: '/flick/', img: '/assets/flick.webp', pix: true, color: 'var(--flick)', genre: '픽셀 · 방치형 물리',
     line: '새총으로 병뚜껑을 날려 방에서 골목, 고속도로를 지나 포탈 너머 우주까지.',
     fmt: dist, unit: '멀리 날린 거리 순', boards: [['flick', '최장 거리']] },
